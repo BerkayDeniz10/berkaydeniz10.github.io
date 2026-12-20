@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0e17;--bg2:#111827;--card:rgba(17,24,39,.65);--line:rgba(148,163,184,.16);--text:#e5e7eb;--muted:#94a3b8;--cyan:#06b6d4;--green:#10b981;
+:root{--bg:#0a0e17;--bg2:#111827;--card:rgba(17,24,39,.65);--line:rgba(148,163,184,.16);--text:#e5e7eb;--muted:#94a3b8;--cyan:#06b6d4;--green:#10b981;--warn:#f59e0b;
 --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -43,8 +43,9 @@ h2{font-size:1.7rem;margin-bottom:8px}
 .role{font-family:var(--mono);color:var(--cyan);font-size:clamp(.9rem,2.6vw,1.05rem);margin:0 0 20px}
 .hero p.lead{color:var(--muted);font-size:1.05rem;max-width:62ch;margin:0 0 28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--cyan)}
-.btn.p{background:var(--cyan);color:#041014}.btn.s{color:var(--cyan)}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--cyan);cursor:pointer;font-family:var(--sans)}
+.btn.p{background:var(--cyan);color:#041014}.btn.s{color:var(--cyan);background:transparent}
+.btn.sm{padding:7px 13px;font-size:.84rem;border-radius:6px}
 .btn:hover{text-decoration:none;filter:brightness(1.12)}
 .about{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
 .about p{margin:0 0 14px;max-width:68ch}.about p:last-child{margin:0}
@@ -60,13 +61,21 @@ dl{margin:0}dt{font-family:var(--mono);font-size:.8rem;color:var(--green);margin
 .ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.ch h3{font-size:1.02rem}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badge{font-family:var(--mono);font-size:.8rem;padding:5px 11px;border-radius:6px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.3);color:#a5f3fc}
-.proj h3{font-size:1.05rem;margin:6px 0 8px}.proj p{color:var(--muted);margin:0 0 14px;font-size:.95rem}.proj li{color:var(--text);font-size:.92rem;margin-bottom:5px}
+.proj{display:flex;flex-direction:column}.proj h3{font-size:1.05rem;margin:6px 0 8px}.proj p{color:var(--muted);margin:0 0 14px;font-size:.95rem}.proj ul{margin-bottom:18px}.proj li{color:var(--text);font-size:.92rem;margin-bottom:5px}
+.proj-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.demo-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+textarea.log-input{width:100%;min-height:175px;resize:vertical;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--mono);font-size:.82rem;line-height:1.55}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.summary-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-family:var(--mono);font-size:.84rem}
+.summary-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(10,14,23,.65);border:1px solid var(--line)}
+.summary-list span:last-child{color:var(--cyan)}
+.hits{font-family:var(--mono);font-size:.8rem;color:var(--warn);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:10px 12px;max-height:140px;overflow:auto;white-space:pre-wrap}
 .cert{display:flex;flex-direction:column;gap:6px}.cert h3{font-size:.98rem;font-weight:600}.cert .org{margin:0}
 .contact{display:flex;flex-wrap:wrap;gap:14px}.contact a{flex:1 1 230px;display:block;color:var(--text)}
 .contact a:hover{border-color:var(--cyan);text-decoration:none}
 .contact small{display:block;font-family:var(--mono);color:var(--green);font-size:.78rem}
 footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:var(--mono);text-align:center}
-@media(max-width:760px){.about{grid-template-columns:1fr}.hero{padding-top:56px}nav ul{gap:14px}}
+@media(max-width:760px){.about,.demo-grid{grid-template-columns:1fr}.hero{padding-top:56px}nav ul{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -80,6 +89,7 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <li><a href="#deneyim">Deneyim</a></li>
 <li><a href="#yetkinlikler">Yetkinlikler</a></li>
 <li><a href="#projeler">Projeler</a></li>
+<li><a href="#demo">Demo</a></li>
 <li><a href="#sertifikalar">Sertifikalar</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul>
@@ -91,7 +101,7 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <h1 id="ad">Berkay Deniz</h1>
 <p class="role">Jr. Siber Güvenlik Analisti &amp; Ağ Destek Uzman Adayı</p>
 <p class="lead">Bilişim Güvenliği Teknolojisi mezunuyum. Siber güvenlik analizi, siber tehdit istihbaratı ve Blue Team alanlarına odaklanıyor, log inceleme ve olay müdahale senaryoları üzerine laboratuvar çalışmaları yapıyorum.</p>
-<div class="btns"><a class="btn p" href="#projeler">Projeleri İncele</a><a class="btn s" href="#iletisim">İletişime Geç</a></div>
+<div class="btns"><a class="btn p" href="#projeler">Projeleri İncele</a><a class="btn s" href="#demo">Canlı Demo</a><a class="btn s" href="#iletisim">İletişime Geç</a></div>
 </section>
 
 <section id="hakkimda" aria-labelledby="h-hakkimda">
@@ -158,17 +168,49 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <section id="projeler" aria-labelledby="h-proje">
 <span class="tag">// projeler</span>
 <h2 id="h-proje">Projeler &amp; Laboratuvarlar</h2>
-<p class="sub">Güvenlik analizi için geliştirdiğim komut satırı araçları.</p>
+<p class="sub">Güvenlik analizi için geliştirdiğim komut satırı araçları ve repo bağlantıları.</p>
 <div class="grid">
 <article class="card proj"><span class="date">12.2025</span><h3>Python Hash Generator</h3>
 <p>Girilen metin verilerini MD5, SHA-1 ve SHA-256 algoritmalarıyla hashler ve veri bütünlüğü kontrolü sağlar.</p>
-<ul><li>Çoklu algoritma: MD5, SHA-1, SHA-256 desteği</li><li>Hızlı dönüşüm: Metni anında hash string’e çevirir</li><li>Bütünlük doğrulama: Bir hash değerinin girilen metinle eşleşip eşleşmediğini kontrol eder</li></ul></article>
+<ul><li>Çoklu algoritma: MD5, SHA-1, SHA-256 desteği</li><li>Hızlı dönüşüm: Metni anında hash string’e çevirir</li><li>Bütünlük doğrulama: Bir hash değerinin girilen metinle eşleşip eşleşmediğini kontrol eder</li></ul>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/python-hash-generator" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div></article>
+
 <article class="card proj"><span class="date">12.2025</span><h3>Log Analyzer Tool</h3>
 <p>Büyük log dosyalarında manuel arama yapmak yerine kritik anahtar kelimeleri filtreleyerek güvenlik analistine rapor sunar.</p>
-<ul><li>Otomatik tarama: Belirtilen log dosyasını saniyeler içinde okur</li><li>Tehdit tespiti: Başarısız giriş denemelerini ve yetkisiz erişimleri yakalar</li><li>Raporlama: Şüpheli satırları terminal ekranında filtreleyerek gösterir</li></ul></article>
+<ul><li>Otomatik tarama: Belirtilen log dosyasını saniyeler içinde okur</li><li>Tehdit tespiti: Başarısız giriş denemelerini ve yetkisiz erişimleri yakalar</li><li>Raporlama: Şüpheli satırları terminal ekranında filtreleyerek gösterir</li></ul>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/log-analyzer-tool" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="auth">Demoyu Aç</button></div></article>
+
 <article class="card proj"><span class="date">12.2025</span><h3>Simple Port Scanner</h3>
 <p>TCP protokolü üzerinden çalışan temel bir port tarama aracıdır. Belirlenen hedefteki açık portları tespit eder.</p>
-<ul><li>Hedef IP veya domain çözümleme</li><li>Belirlenen port aralığında TCP taraması</li><li>Hızlı sonuç için timeout yönetimi</li><li>Kullanıcı dostu komut satırı arayüzü</li></ul></article>
+<ul><li>Hedef IP veya domain çözümleme</li><li>Belirlenen port aralığında TCP taraması</li><li>Hızlı sonuç için timeout yönetimi</li><li>Kullanıcı dostu komut satırı arayüzü</li></ul>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/simple-port-scanner" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="web">Web Log Testi</button></div></article>
+</div>
+</section>
+
+<section id="demo" aria-labelledby="h-demo">
+<span class="tag">// etkileşimli demo</span>
+<h2 id="h-demo">Log Analyzer — Tarayıcı İçi Ön İzleme</h2>
+<p class="sub">Veri dışarı gönderilmeden çalışır. Örnek log yükle veya kendi log satırlarını yapıştırıp analiz et.</p>
+<div class="demo-grid">
+<div class="card">
+<label for="logInput" class="tag" style="display:block;margin-bottom:8px">Log Girdisi</label>
+<textarea id="logInput" class="log-input"></textarea>
+<div class="demo-actions">
+<button class="btn p sm" type="button" id="runAnalyze">Analiz Et</button>
+<button class="btn s sm" type="button" data-sample="auth">SSH / Auth Örneği</button>
+<button class="btn s sm" type="button" data-sample="web">Web 401/404 Örneği</button>
+<button class="btn s sm" type="button" id="clearLog">Temizle</button>
+</div>
+</div>
+<div class="card">
+<h3 style="margin-bottom:12px">Özet Çıktı</h3>
+<ul class="summary-list">
+<li><span>Toplam Satır</span><span id="statTotal">0</span></li>
+<li><span>Şüpheli Satır</span><span id="statAlert">0</span></li>
+<li><span>Öne Çıkan IP</span><span id="statTopIp">-</span></li>
+</ul>
+<div class="hits" id="alertLines">Analiz bekleniyor...</div>
+</div>
 </div>
 </section>
 
@@ -195,10 +237,86 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <div class="contact">
 <a class="card" href="mailto:dberkay330@gmail.com"><small>E-posta</small>dberkay330@gmail.com</a>
 <a class="card" href="https://linkedin.com/in/berkaydeniz" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small>linkedin.com/in/berkaydeniz</a>
+<a class="card" href="https://github.com/BerkayDeniz10" target="_blank" rel="noopener noreferrer"><small>GitHub</small>github.com/BerkayDeniz10</a>
 <a class="card" href="tel:+905389300976"><small>Telefon</small>+90 538 930 09 76</a>
 </div>
 </section>
 </main>
 <footer>© 2026 Berkay Deniz · Osmangazi, Bursa</footer>
+
+<script>
+(function(){
+  const SAMPLES = {
+    auth: [
+      "Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for invalid user admin from 185.220.101.47 port 51204 ssh2",
+      "Dec 20 19:40:04 soc-lab sshd[1022]: Failed password for root from 185.220.101.47 port 51218 ssh2",
+      "Dec 20 19:40:07 soc-lab sshd[1023]: Failed password for admin from 185.220.101.47 port 51232 ssh2",
+      "Dec 20 19:41:12 soc-lab sshd[1040]: Accepted publickey for berkay from 10.0.0.15 port 49810 ssh2",
+      "Dec 20 19:42:02 soc-lab sudo: pam_unix(sudo:auth): authentication failure; logname= uid=1000 user=berkay"
+    ].join("\n"),
+    web: [
+      "2026-12-20 19:45:10 5.188.206.14 POST /giris 401",
+      "2026-12-20 19:45:12 5.188.206.14 GET /admin 404",
+      "2026-12-20 19:45:13 5.188.206.14 GET /wp-login.php 404",
+      "2026-12-20 19:46:01 192.168.1.24 GET / 200"
+    ].join("\n")
+  };
+
+  const ALERT_RE = /(failed|invalid|unauthorized|401|403|404|authentication failure|brute)/i;
+  const IP_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/;
+
+  const input = document.getElementById("logInput");
+  const runBtn = document.getElementById("runAnalyze");
+  const clearBtn = document.getElementById("clearLog");
+  const statTotal = document.getElementById("statTotal");
+  const statAlert = document.getElementById("statAlert");
+  const statTopIp = document.getElementById("statTopIp");
+  const alertLines = document.getElementById("alertLines");
+
+  function analyze(){
+    const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const ipCounts = new Map();
+    const hits = [];
+
+    for (const line of lines){
+      if (ALERT_RE.test(line)){
+        hits.push(line);
+        const m = line.match(IP_RE);
+        if (m) ipCounts.set(m[0], (ipCounts.get(m[0]) || 0) + 1);
+      }
+    }
+
+    let topIp = "-";
+    let maxCount = 0;
+    for (const [ip, cnt] of ipCounts.entries()){
+      if (cnt > maxCount){ maxCount = cnt; topIp = `${ip} (${cnt})`; }
+    }
+
+    statTotal.textContent = String(lines.length);
+    statAlert.textContent = String(hits.length);
+    statTopIp.textContent = topIp;
+    alertLines.textContent = hits.length ? hits.join("\n") : "Şüpheli satır bulunamadı.";
+  }
+
+  document.querySelectorAll("[data-sample]").forEach(el => {
+    el.addEventListener("click", () => {
+      const key = el.getAttribute("data-sample");
+      if (SAMPLES[key]){
+        input.value = SAMPLES[key];
+        analyze();
+        if (el.tagName === "BUTTON" && el.closest("#projeler")){
+          document.getElementById("demo").scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+  });
+
+  runBtn.addEventListener("click", analyze);
+  clearBtn.addEventListener("click", () => { input.value = ""; analyze(); });
+
+  input.value = SAMPLES.auth;
+  analyze();
+})();
+</script>
 </body>
 </html>
