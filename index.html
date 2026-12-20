@@ -63,7 +63,9 @@ dl{margin:0}dt{font-family:var(--mono);font-size:.8rem;color:var(--green);margin
 .badge{font-family:var(--mono);font-size:.8rem;padding:5px 11px;border-radius:6px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.3);color:#a5f3fc}
 .proj{display:flex;flex-direction:column}.proj h3{font-size:1.05rem;margin:6px 0 8px}.proj p{color:var(--muted);margin:0 0 14px;font-size:.95rem}.proj ul{margin-bottom:18px}.proj li{color:var(--text);font-size:.92rem;margin-bottom:5px}
 .proj-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
-.demo-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.demo-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.demo-grid.has-result{grid-template-columns:1.2fr .8fr}
+#resultCard[hidden]{display:none}
 textarea.log-input{width:100%;min-height:175px;resize:vertical;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--mono);font-size:.82rem;line-height:1.55}
 .demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .summary-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-family:var(--mono);font-size:.84rem}
@@ -75,7 +77,31 @@ textarea.log-input{width:100%;min-height:175px;resize:vertical;background:var(--
 .contact a:hover{border-color:var(--cyan);text-decoration:none}
 .contact small{display:block;font-family:var(--mono);color:var(--green);font-size:.78rem}
 footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:var(--mono);text-align:center}
-@media(max-width:760px){.about,.demo-grid{grid-template-columns:1fr}.hero{padding-top:56px}nav ul{gap:14px}}
+
+/* Chatbot Widget */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;border:1px solid rgba(6,182,212,.55);background:rgba(10,14,23,.92);color:var(--text);font-family:var(--mono);font-size:.84rem;font-weight:500;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.chat-fab:hover{border-color:var(--cyan);filter:brightness(1.1)}
+.chat-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.chat-panel{position:fixed;right:20px;bottom:76px;width:min(360px,calc(100vw - 32px));max-height:min(520px,calc(100vh - 110px));z-index:50;display:flex;flex-direction:column;background:rgba(10,14,23,.96);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.55);backdrop-filter:blur(12px)}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(17,24,39,.9)}
+.chat-head strong{font-size:.92rem;display:block}
+.chat-head small{font-family:var(--mono);font-size:.74rem;color:var(--green)}
+.chat-close{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 8px;cursor:pointer;font-family:var(--mono);font-size:.8rem}
+.chat-close:hover{color:var(--text);border-color:var(--cyan)}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:.86rem}
+.msg{max-width:90%;padding:9px 12px;border-radius:10px;line-height:1.5;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:rgba(17,24,39,.95);border:1px solid var(--line);color:var(--text)}
+.msg.user{align-self:flex-end;background:rgba(6,182,212,.16);border:1px solid rgba(6,182,212,.45);color:#ecfeff}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip-btn{font-family:var(--mono);font-size:.73rem;padding:5px 9px;border-radius:999px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.3);color:#a5f3fc;cursor:pointer}
+.chip-btn:hover{border-color:var(--cyan);background:rgba(6,182,212,.18)}
+.chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:rgba(17,24,39,.85)}
+.chat-form input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.84rem;font-family:var(--sans)}
+.chat-form input:focus{outline:none;border-color:var(--cyan)}
+.chat-form button{background:var(--cyan);color:#041014;border:none;border-radius:8px;padding:8px 12px;font-weight:600;font-size:.84rem;cursor:pointer}
+
+@media(max-width:760px){.about,.demo-grid.has-result{grid-template-columns:1fr}.hero{padding-top:56px}nav ul{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -190,30 +216,31 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <section id="demo" aria-labelledby="h-demo">
 <span class="tag">// etkileşimli demo</span>
 <h2 id="h-demo" data-demo-title>Log Analyzer — SSH / Auth Ön İzleme</h2>
-<p class="sub" data-demo-sub>Veri dışarı gönderilmeden çalışır. Mod seç, girdi yapıştır veya Analiz Et ile tara.</p>
+<p class="sub" data-demo-sub>Veri dışarı gönderilmeden çalışır. Girdi gir veya örnek yükle, ardından Analiz Et ile sonucu gör.</p>
 <div class="demo-actions" style="margin-bottom:14px" role="tablist" aria-label="Demo araçları">
 <button class="btn p sm" type="button" data-sample="auth" aria-selected="true">Log Analyzer (SSH/Auth)</button>
 <button class="btn s sm" type="button" data-sample="web" aria-selected="false">Web Erişim (401/404)</button>
 <button class="btn s sm" type="button" data-sample="port" aria-selected="false">Port Scanner (Örnek)</button>
 </div>
-<div class="demo-grid">
+<div class="demo-grid" id="demoGrid">
 <div class="card">
-<label for="logInput" class="tag" style="display:block;margin-bottom:8px" id="inputLabel">Log / Tarama Girdisi</label>
-<textarea id="logInput" class="log-input"></textarea>
+<label for="logInput" class="tag" style="display:block;margin-bottom:8px" id="inputLabel">Auth / SSH Log Girdisi</label>
+<textarea id="logInput" class="log-input" placeholder="Log veya tarama satırlarını buraya yapıştır..."></textarea>
 <div class="demo-actions">
 <button class="btn p sm" type="button" id="runAnalyze">Analiz Et</button>
+<button class="btn s sm" type="button" id="loadSample">Örnek Yükle</button>
 <button class="btn s sm" type="button" id="clearLog">Temizle</button>
-<span id="demoStatus" class="tag" style="margin-left:auto">Hazır</span>
+<span id="demoStatus" class="tag" style="margin-left:auto">Girdi bekleniyor</span>
 </div>
 </div>
-<div class="card">
+<div class="card" id="resultCard" hidden>
 <h3 style="margin-bottom:12px">Özet Çıktı</h3>
 <ul class="summary-list">
 <li><span id="lblMetric1">Toplam Satır</span><span id="statTotal">0</span></li>
 <li><span id="lblMetric2">Şüpheli Satır</span><span id="statAlert">0</span></li>
 <li><span id="lblMetric3">Öne Çıkan IP</span><span id="statTopIp">-</span></li>
 </ul>
-<div class="hits" id="alertLines">Analiz bekleniyor...</div>
+<div class="hits" id="alertLines"></div>
 </div>
 </div>
 </section>
@@ -248,13 +275,43 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 </main>
 <footer>© 2026 Berkay Deniz</footer>
 
+<!-- Chatbot Widget -->
+<button class="chat-fab" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel">
+<span class="chat-dot" aria-hidden="true"></span>
+<span>Asistan'a Sor</span>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Berkay Deniz CV ve Siber Güvenlik Asistanı" hidden>
+<div class="chat-head">
+<div>
+<strong>&gt; berkay.ai</strong>
+<small>CV &amp; Siber Güvenlik Asistanı</small>
+</div>
+<button class="chat-close" id="chatClose" type="button" aria-label="Sohbeti kapat">Kapat</button>
+</div>
+<div class="chat-msgs" id="chatMsgs" aria-live="polite">
+<div class="msg bot">Merhaba! Ben Berkay Deniz'in portfolyo asistanıyım. Staj, eğitim, sertifikalar, projeler veya temel siber güvenlik / SOC kavramları hakkında soru sorabilirsin.</div>
+</div>
+<div class="chat-chips" id="chatChips">
+<button class="chip-btn" type="button" data-q="Stajında neler yaptın?">Staj özeti</button>
+<button class="chip-btn" type="button" data-q="Sertifikaların neler?">Sertifikalar</button>
+<button class="chip-btn" type="button" data-q="Projelerin neler?">Projeler</button>
+<button class="chip-btn" type="button" data-q="401 ve 404 nedir?">401/404 nedir?</button>
+</div>
+<form class="chat-form" id="chatForm">
+<input id="chatInput" type="text" placeholder="Soru yaz... (örn: Wazuh, staj, brute force)" autocomplete="off" />
+<button type="submit">Gönder</button>
+</form>
+</div>
+
 <script>
 (function(){
+  /* ===== Etkileşimli Demo ===== */
   const MODES = {
     auth: {
       title: "Log Analyzer — SSH / Auth Ön İzleme",
       sub: "Kimlik doğrulama hatalarını ve tekrarlayan kaynak IP'leri tarar.",
       label: "Auth / SSH Log Girdisi",
+      placeholder: "Örn: Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for root from 185.220.101.47 port 51204 ssh2",
       m1: "Toplam Satır",
       m2: "Şüpheli Satır",
       m3: "Öne Çıkan IP",
@@ -273,6 +330,7 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
       title: "Web Erişim Denetleyicisi — 401 / 404 Ön İzleme",
       sub: "Yetkisiz giriş denemeleri ve tarama üreten IP adreslerini özetler.",
       label: "Web Erişim Log Girdisi",
+      placeholder: "Örn: 2026-12-20 19:45:10 5.188.206.14 POST /giris 401",
       m1: "Toplam İstek",
       m2: "401/403/404 Sayısı",
       m3: "Öne Çıkan IP",
@@ -288,8 +346,9 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
     },
     port: {
       title: "Simple Port Scanner — TCP Çıktı Ön İzleme",
-      sub: "Örnek TCP port tarama çıktısındaki açık/kritik servisleri özetler.",
-      label: "Port Tarama Çıktısı (Örnek)",
+      sub: "TCP port tarama çıktısındaki açık ve kritik servisleri özetler.",
+      label: "Port Tarama Çıktısı",
+      placeholder: "Örn: 10.0.0.20:22/tcp open ssh",
       m1: "Taranan Port",
       m2: "Açık / Riskli",
       m3: "Kritik Port",
@@ -313,6 +372,8 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 
   let currentKey = "auth";
 
+  const demoGrid = document.getElementById("demoGrid");
+  const resultCard = document.getElementById("resultCard");
   const titleEl = document.querySelector("[data-demo-title]");
   const subEl = document.querySelector("[data-demo-sub]");
   const inputLabel = document.getElementById("inputLabel");
@@ -321,6 +382,7 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
   const lblMetric3 = document.getElementById("lblMetric3");
   const input = document.getElementById("logInput");
   const runBtn = document.getElementById("runAnalyze");
+  const sampleBtn = document.getElementById("loadSample");
   const clearBtn = document.getElementById("clearLog");
   const statusEl = document.getElementById("demoStatus");
   const statTotal = document.getElementById("statTotal");
@@ -328,7 +390,13 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
   const statTopIp = document.getElementById("statTopIp");
   const alertLines = document.getElementById("alertLines");
 
-  function setModeUI(key){
+  function hideResult(statusText){
+    resultCard.hidden = true;
+    demoGrid.classList.remove("has-result");
+    if (statusEl) statusEl.textContent = statusText || "Girdi bekleniyor";
+  }
+
+  function setModeUI(key, clearInput){
     const mode = MODES[key];
     if (!mode) return;
     currentKey = key;
@@ -338,6 +406,8 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
     if (lblMetric1) lblMetric1.textContent = mode.m1;
     if (lblMetric2) lblMetric2.textContent = mode.m2;
     if (lblMetric3) lblMetric3.textContent = mode.m3;
+    input.placeholder = mode.placeholder;
+    if (clearInput) input.value = "";
 
     document.querySelectorAll('[role="tablist"] [data-sample]').forEach(btn => {
       const active = btn.getAttribute("data-sample") === key;
@@ -345,6 +415,8 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
       btn.classList.toggle("s", !active);
       btn.setAttribute("aria-selected", String(active));
     });
+
+    hideResult("Girdi bekleniyor");
   }
 
   function flashButton(label){
@@ -353,16 +425,19 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
     setTimeout(() => { runBtn.textContent = prev; }, 900);
   }
 
-  function analyze(sourceLabel){
+  function analyze(){
     const mode = MODES[currentKey] || MODES.auth;
     const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+    resultCard.hidden = false;
+    demoGrid.classList.add("has-result");
 
     if (!lines.length){
       statTotal.textContent = "0";
       statAlert.textContent = "0";
       statTopIp.textContent = "-";
       alertLines.textContent = mode.empty;
-      if (statusEl) statusEl.textContent = sourceLabel || "Boş girdi";
+      if (statusEl) statusEl.textContent = "Boş girdi";
       return;
     }
 
@@ -396,35 +471,139 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
     }
 
     const now = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    if (statusEl) statusEl.textContent = `${sourceLabel || "Analiz edildi"} · ${now}`;
+    if (statusEl) statusEl.textContent = `Analiz edildi · ${now}`;
   }
 
   document.querySelectorAll("[data-sample]").forEach(el => {
     el.addEventListener("click", () => {
       const key = el.getAttribute("data-sample");
       if (!MODES[key]) return;
-      setModeUI(key);
-      input.value = MODES[key].text;
-      analyze("Mod yüklendi");
+      setModeUI(key, true);
       if (el.tagName === "BUTTON" && el.closest("#projeler")){
         document.getElementById("demo").scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
+  sampleBtn.addEventListener("click", () => {
+    const mode = MODES[currentKey] || MODES.auth;
+    input.value = mode.text;
+    hideResult("Örnek yüklendi — Analiz Et'e bas");
+  });
+
   runBtn.addEventListener("click", () => {
-    analyze("Analiz edildi");
+    analyze();
     flashButton("Analiz Edildi");
   });
 
   clearBtn.addEventListener("click", () => {
     input.value = "";
-    analyze("Temizlendi");
+    hideResult("Temizlendi");
   });
 
-  setModeUI("auth");
-  input.value = MODES.auth.text;
-  analyze("Hazır");
+  setModeUI("auth", true);
+
+  /* ===== Chatbot Widget (Client-side, Sıfır API Riski) ===== */
+  const chatToggle = document.getElementById("chatToggle");
+  const chatPanel = document.getElementById("chatPanel");
+  const chatClose = document.getElementById("chatClose");
+  const chatMsgs = document.getElementById("chatMsgs");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+
+  const KB = [
+    {
+      match: /(staj|belediye|osmangazi|deneyim|iş geçmişi|calis)/i,
+      answer: "Berkay, 02.2026 – 06.2026 tarihleri arasında Osmangazi Belediyesi Bilgi İşlem Müdürlüğü'nde Bilgi İşlem ve Ağ Destek Stajyeri olarak görev yaptı.\n• 100+ m Cat6/RJ45 ağ kablolama ve patch panel sonlandırma\n• 50+ kullanıcı/uç cihazda ağ, IP çakışması ve donanım arıza çözümü\n• Coslat Firewall kural dizilimi ve mimari incelemesi\n• Uygulamalı güvenlik laboratuvar simülasyonları"
+    },
+    {
+      match: /(eğitim|üniversite|okul|mezun|gano|ortalama|bölüm|bandırma|gönen)/i,
+      answer: "Bandırma Onyedi Eylül Üniversitesi, Gönen Meslek Yüksekokulu — Bilişim Güvenliği Teknolojisi (Ön Lisans, 09.2024 – 06.2026). GANO: 3,31 / 4,00."
+    },
+    {
+      match: /(sertifika|eğitimler|belge|ccna|tryhackme|cyberexam|cisco)/i,
+      answer: "Öne çıkan sertifikalar:\n• CCNA: Switching, Routing and Wireless Essentials (05.2025)\n• CISCO: Introduction to CyberSecurity (01.2026)\n• TryHackMe: Advent of Cyber 2025 (01.2026)\n• NomTech Solutions: Web Application Firewall Certificate (06.2026)\n• Bilişim Academy: Network Security & Wazuh Open-Source SOC Operations (06.2026)\n• OZZACADEMY: Saldırgan Gözüyle Web Güvenliği-Rapplex (06.2026)\n• CyberExam: Junior SOC Analyst (09.2026)\n• Habitat Derneği: Dijital Dolandırıcılığa Karşı Farkındalık (10.2026)"
+    },
+    {
+      match: /(proje|araç|python|scanner|hash|analyzer|github)/i,
+      answer: "Öne çıkan 3 komut satırı aracı (GitHub: github.com/BerkayDeniz10):\n1. Python Hash Generator (MD5, SHA-1, SHA-256 & bütünlük kontrolü)\n2. Log Analyzer Tool (kritik anahtar kelime ve tehdit tespiti)\n3. Simple Port Scanner (TCP port tarama ve timeout yönetimi)"
+    },
+    {
+      match: /(yetkinlik|beceri|skill|bilgi|wazuh|burp|wireshark|kali|firewall|siem|powershell|sql|php|c#)/i,
+      answer: "Yetkinlikler:\n• Siber Güvenlik & SOC (Yetkin): Burp Suite, Wireshark, Wazuh SOC Operations, Tehdit Avcılığı & Honeypot, Kali Linux\n• Ağ & Altyapı (Temel): Cisco Packet Tracer, Coslat Firewall, Cat6/RJ45 Kablolama, SIEM/XDR\n• Yazılım & VT (Temel): Python, PowerShell, MySQL/MSSQL, PHP, C#"
+    },
+    {
+      match: /(iletişim|mail|e-posta|eposta|linkedin|telefon|numara|ulaş|konum|bursa|dil|ingilizce|almanca)/i,
+      answer: "İletişim & Konum:\n• Konum: Osmangazi, Bursa\n• E-posta: dberkay330@gmail.com\n• LinkedIn: linkedin.com/in/berkaydeniz\n• GitHub: github.com/BerkayDeniz10\n• Telefon: +90 538 930 09 76\n• Diller: Türkçe (Anadil), İngilizce (A2), Almanca (A1)"
+    },
+    {
+      match: /(401|403|404|http)/i,
+      answer: "HTTP durum kodları (SOC gözüyle):\n• 401 Unauthorized: Kimlik doğrulama başarısız (brute-force/credential stuffing belirtisi olabilir).\n• 403 Forbidden: Kimlik bilinse de yetki yok.\n• 404 Not Found: Kaynak yok; kısa sürede çok sayıda farklı yol (/admin, /wp-login.php) için geliyorsa web tarama (fuzzing/enum) belirtisidir."
+    },
+    {
+      match: /(brute.?force|kaba kuvvet|ssh|failed password)/i,
+      answer: "Brute-force saldırısı, tek bir kaynaktan kısa sürede çok sayıda şifre/kullanıcı denemesi yapılmasıdır. Auth/SSH loglarında aynı IP'den ardışık 'Failed password' satırları görülür. Önlem: Rate-limiting / Fail2ban, anahtar tabanlı SSH, MFA ve güçlü parola."
+    },
+    {
+      match: /(siem|soc|blue team|olay müdahale|wazuh)/i,
+      answer: "SIEM (Security Information and Event Management), farklı cihaz ve uygulamalardan gelen logları merkezi olarak toplar, korele eder ve uyarı üretir. SOC (Blue Team) analisti bu alarmları doğrulayıp olay müdahalesini (triage, containment) başlatır."
+    },
+    {
+      match: /(port|tcp|rdp|3389|22|ssh|nmap)/i,
+      answer: "TCP portları servisleri ayırır. Örn: 22 (SSH), 80 (HTTP), 443 (HTTPS), 3389 (RDP). Özellikle 22, 445 ve 3389 gibi portların internete açık bırakılması yüksek saldırı yüzeyi oluşturur; firewall kuralları ve VPN ile sınırlandırılmalıdır."
+    },
+    {
+      match: /(xss|sql injection|sqli|csrf|web güvenlik)/i,
+      answer: "XSS (Cross-Site Scripting) kullanıcı girdisinin filtrelenmeden tarayıcıda çalıştırılmasıdır; SQLi ise veritabanı sorgusunun manipüle edilmesidir. Önlem: Output encoding, parameterized query (prepared statements), CSP ve WAF kullanımı."
+    }
+  ];
+
+  function getReply(q){
+    const text = q.trim();
+    if (!text) return "Bir soru yazarsan yardımcı olabilirim.";
+    if (/^(merhaba|selam|hey|hi|günaydın|iyi akşamlar)/i.test(text)){
+      return "Selam! Berkay'ın stajı, sertifikaları, projeleri veya genel siber güvenlik/SOC konuları hakkında sorabilirsin.";
+    }
+    for (const item of KB){
+      if (item.match.test(text)) return item.answer;
+    }
+    return "Bu soru hakkında doğrudan kayıtlı bilgim yok. Berkay'la ilgili özel bir şey sormak istersen dberkay330@gmail.com adresinden veya LinkedIn'den ulaşabilirsin. Staj, sertifikalar, projeler, 401/404, brute-force veya SIEM gibi konuları deneyebilirsin.";
+  }
+
+  function addMsg(text, who){
+    const div = document.createElement("div");
+    div.className = `msg ${who}`;
+    div.textContent = text;
+    chatMsgs.appendChild(div);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  }
+
+  function toggleChat(open){
+    const isOpen = typeof open === "boolean" ? open : chatPanel.hidden;
+    chatPanel.hidden = !isOpen;
+    chatToggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) chatInput.focus();
+  }
+
+  chatToggle.addEventListener("click", () => toggleChat());
+  chatClose.addEventListener("click", () => toggleChat(false));
+
+  document.querySelectorAll(".chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = btn.getAttribute("data-q") || btn.textContent;
+      addMsg(q, "user");
+      setTimeout(() => addMsg(getReply(q), "bot"), 180);
+    });
+  });
+
+  chatForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = chatInput.value.trim();
+    if (!q) return;
+    addMsg(q, "user");
+    chatInput.value = "";
+    setTimeout(() => addMsg(getReply(q), "bot"), 200);
+  });
 })();
 </script>
 </body>
