@@ -289,16 +289,18 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <button class="chat-close" id="chatClose" type="button" aria-label="Sohbeti kapat">Kapat</button>
 </div>
 <div class="chat-msgs" id="chatMsgs" aria-live="polite">
-<div class="msg bot">Merhaba! Ben Berkay Deniz'in portfolyo asistanıyım. Staj, eğitim, sertifikalar, projeler veya temel siber güvenlik / SOC kavramları hakkında soru sorabilirsin.</div>
+<div class="msg bot">Merhaba! Ben Berkay Deniz'in portfolyo asistanıyım. Staj, eğitim, sertifikalar, projeler, DGS hedefi veya SOC/ağ/web güvenliği hakkında serbestçe soru sorabilirsin.</div>
 </div>
 <div class="chat-chips" id="chatChips">
 <button class="chip-btn" type="button" data-q="Stajında neler yaptın?">Staj özeti</button>
 <button class="chip-btn" type="button" data-q="Sertifikaların neler?">Sertifikalar</button>
 <button class="chip-btn" type="button" data-q="Projelerin neler?">Projeler</button>
 <button class="chip-btn" type="button" data-q="401 ve 404 nedir?">401/404 nedir?</button>
+<button class="chip-btn" type="button" data-q="Hedefin ve çalışma lokasyonların neler?">Hedef &amp; Lokasyon</button>
+<button class="chip-btn" type="button" data-q="MITRE ATT&CK ve threat hunting nedir?">MITRE / Threat Hunt</button>
 </div>
 <form class="chat-form" id="chatForm">
-<input id="chatInput" type="text" placeholder="Soru yaz... (örn: Wazuh, staj, brute force)" autocomplete="off" />
+<input id="chatInput" type="text" placeholder="Soru yaz... (örn: Wazuh, DGS, brute force)" autocomplete="off" />
 <button type="submit">Gönder</button>
 </form>
 </div>
@@ -503,7 +505,7 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 
   setModeUI("auth", true);
 
-  /* ===== Chatbot Widget (Client-side, Sıfır API Riski) ===== */
+  /* ===== Chatbot Widget (35+ Konu KB + Puanlamalı Eşleştirme) ===== */
   const chatToggle = document.getElementById("chatToggle");
   const chatPanel = document.getElementById("chatPanel");
   const chatClose = document.getElementById("chatClose");
@@ -512,62 +514,116 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
   const chatInput = document.getElementById("chatInput");
 
   const KB = [
-    {
-      match: /(staj|belediye|osmangazi|deneyim|iş geçmişi|calis)/i,
-      answer: "Berkay, 02.2026 – 06.2026 tarihleri arasında Osmangazi Belediyesi Bilgi İşlem Müdürlüğü'nde Bilgi İşlem ve Ağ Destek Stajyeri olarak görev yaptı.\n• 100+ m Cat6/RJ45 ağ kablolama ve patch panel sonlandırma\n• 50+ kullanıcı/uç cihazda ağ, IP çakışması ve donanım arıza çözümü\n• Coslat Firewall kural dizilimi ve mimari incelemesi\n• Uygulamalı güvenlik laboratuvar simülasyonları"
-    },
-    {
-      match: /(eğitim|üniversite|okul|mezun|gano|ortalama|bölüm|bandırma|gönen)/i,
-      answer: "Bandırma Onyedi Eylül Üniversitesi, Gönen Meslek Yüksekokulu — Bilişim Güvenliği Teknolojisi (Ön Lisans, 09.2024 – 06.2026). GANO: 3,31 / 4,00."
-    },
-    {
-      match: /(sertifika|eğitimler|belge|ccna|tryhackme|cyberexam|cisco)/i,
-      answer: "Öne çıkan sertifikalar:\n• CCNA: Switching, Routing and Wireless Essentials (05.2025)\n• CISCO: Introduction to CyberSecurity (01.2026)\n• TryHackMe: Advent of Cyber 2025 (01.2026)\n• NomTech Solutions: Web Application Firewall Certificate (06.2026)\n• Bilişim Academy: Network Security & Wazuh Open-Source SOC Operations (06.2026)\n• OZZACADEMY: Saldırgan Gözüyle Web Güvenliği-Rapplex (06.2026)\n• CyberExam: Junior SOC Analyst (09.2026)\n• Habitat Derneği: Dijital Dolandırıcılığa Karşı Farkındalık (10.2026)"
-    },
-    {
-      match: /(proje|araç|python|scanner|hash|analyzer|github)/i,
-      answer: "Öne çıkan 3 komut satırı aracı (GitHub: github.com/BerkayDeniz10):\n1. Python Hash Generator (MD5, SHA-1, SHA-256 & bütünlük kontrolü)\n2. Log Analyzer Tool (kritik anahtar kelime ve tehdit tespiti)\n3. Simple Port Scanner (TCP port tarama ve timeout yönetimi)"
-    },
-    {
-      match: /(yetkinlik|beceri|skill|bilgi|wazuh|burp|wireshark|kali|firewall|siem|powershell|sql|php|c#)/i,
-      answer: "Yetkinlikler:\n• Siber Güvenlik & SOC (Yetkin): Burp Suite, Wireshark, Wazuh SOC Operations, Tehdit Avcılığı & Honeypot, Kali Linux\n• Ağ & Altyapı (Temel): Cisco Packet Tracer, Coslat Firewall, Cat6/RJ45 Kablolama, SIEM/XDR\n• Yazılım & VT (Temel): Python, PowerShell, MySQL/MSSQL, PHP, C#"
-    },
-    {
-      match: /(iletişim|mail|e-posta|eposta|linkedin|telefon|numara|ulaş|konum|bursa|dil|ingilizce|almanca)/i,
-      answer: "İletişim & Konum:\n• Konum: Osmangazi, Bursa\n• E-posta: dberkay330@gmail.com\n• LinkedIn: linkedin.com/in/berkaydeniz\n• GitHub: github.com/BerkayDeniz10\n• Telefon: +90 538 930 09 76\n• Diller: Türkçe (Anadil), İngilizce (A2), Almanca (A1)"
-    },
-    {
-      match: /(401|403|404|http)/i,
-      answer: "HTTP durum kodları (SOC gözüyle):\n• 401 Unauthorized: Kimlik doğrulama başarısız (brute-force/credential stuffing belirtisi olabilir).\n• 403 Forbidden: Kimlik bilinse de yetki yok.\n• 404 Not Found: Kaynak yok; kısa sürede çok sayıda farklı yol (/admin, /wp-login.php) için geliyorsa web tarama (fuzzing/enum) belirtisidir."
-    },
-    {
-      match: /(brute.?force|kaba kuvvet|ssh|failed password)/i,
-      answer: "Brute-force saldırısı, tek bir kaynaktan kısa sürede çok sayıda şifre/kullanıcı denemesi yapılmasıdır. Auth/SSH loglarında aynı IP'den ardışık 'Failed password' satırları görülür. Önlem: Rate-limiting / Fail2ban, anahtar tabanlı SSH, MFA ve güçlü parola."
-    },
-    {
-      match: /(siem|soc|blue team|olay müdahale|wazuh)/i,
-      answer: "SIEM (Security Information and Event Management), farklı cihaz ve uygulamalardan gelen logları merkezi olarak toplar, korele eder ve uyarı üretir. SOC (Blue Team) analisti bu alarmları doğrulayıp olay müdahalesini (triage, containment) başlatır."
-    },
-    {
-      match: /(port|tcp|rdp|3389|22|ssh|nmap)/i,
-      answer: "TCP portları servisleri ayırır. Örn: 22 (SSH), 80 (HTTP), 443 (HTTPS), 3389 (RDP). Özellikle 22, 445 ve 3389 gibi portların internete açık bırakılması yüksek saldırı yüzeyi oluşturur; firewall kuralları ve VPN ile sınırlandırılmalıdır."
-    },
-    {
-      match: /(xss|sql injection|sqli|csrf|web güvenlik)/i,
-      answer: "XSS (Cross-Site Scripting) kullanıcı girdisinin filtrelenmeden tarayıcıda çalıştırılmasıdır; SQLi ise veritabanı sorgusunun manipüle edilmesidir. Önlem: Output encoding, parameterized query (prepared statements), CSP ve WAF kullanımı."
-    }
+    { id: "staj", tags: ["staj", "belediye", "osmangazi", "cat6", "rj45", "patch", "coslat", "ise", "iis", "zebra", "deneyim", "iş", "çalışma"],
+      answer: "02.2026 – 06.2026 arasında Osmangazi Belediyesi Bilgi İşlem Müdürlüğü'nde staj yaptım: 100+ m Cat6/RJ45 kablolama, 50+ uç cihaz arıza giderme, Coslat Firewall kural inceleme, Cisco ISE/IIS/Zebra süreçleri ve güvenlik laboratuvarları." },
+    { id: "egitim", tags: ["okul", "üniversite", "mezun", "gano", "ortalama", "bölüm", "bandırma", "gönen", "ön lisans", "diploma"],
+      answer: "Bandırma OnYedi Eylül Üniversitesi Gönen MYO — Bilişim Güvenliği Teknolojisi (09.2024 – 06.2026, GANO: 3,31 / 4,00)." },
+    { id: "dgs", tags: ["dgs", "lisans", "mühendislik", "adli bilişim", "ybs", "transfer", "devam"],
+      answer: "Hedefim siber güvenlik ve Blue Team ekseninde ilerlemek; lisans tamamlama tarafında siber güvenlik/adli bilişim ve bilişim sistemleri alanlarını değerlendiriyorum." },
+    { id: "sertifika", tags: ["sertifika", "belge", "ccna", "cisco", "tryhackme", "nomtech", "bilişim academy", "ozacademy", "cyberexam", "habitat", "ocsa", "oriana"],
+      answer: "CCNA, Cisco Intro to CyberSecurity, TryHackMe Advent of Cyber 2025, NomTech WAF, Bilişim Academy Wazuh/Ağ Güvenliği, OZZACADEMY Rapplex, CyberExam Junior SOC Analyst, Habitat farkındalık ve OrianaSIEM (OCSA) eğitim/sertifika geçmişim bulunuyor." },
+    { id: "projeler", tags: ["proje", "araç", "hash", "md5", "sha256", "log analyzer", "port scanner", "github", "powershell", "tanı"],
+      answer: "Öne çıkan araçlar: Python Hash Generator (MD5/SHA-1/SHA-256), Log Analyzer Tool, Simple Port Scanner ve PowerShell sistem tanı/raporlama pratikleri (github.com/BerkayDeniz10)." },
+    { id: "siem", tags: ["siem", "wazuh", "oriana", "xdr", "log", "korele", "alarm", "triage", "olay müdahale", "incident"],
+      answer: "SIEM/XDR farklı kaynaklardan gelen logları merkezileştirip korele eder. Wazuh ve OrianaSIEM pratiklerinde alarm doğrulama, log ayrıştırma ve olay müdahale akışlarına odaklanıyorum." },
+    { id: "soc", tags: ["soc", "blue team", "analist", "l1", "l2", "vardiya", "nöbet", "playbook"],
+      answer: "SOC (Blue Team) tarafında hedefim L1/L2 analist rollerinde log inceleme, tehdit avcılığı ve dokümante edilmiş müdahale adımlarıyla hızlı triage sağlamak." },
+    { id: "threat_intel", tags: ["tehdit istihbaratı", "cti", "ioc", "threat intelligence", "osint", "feed", "itibar"],
+      answer: "Siber tehdit istihbaratı (CTI), şüpheli IP/domain/hash (IOC) ve kampanya bağlamını birleştirerek savunma kurallarını ve önceliklendirmeyi güçlendirir." },
+    { id: "mitre", tags: ["mitre", "attck", "taktik", "teknik", "t1566", "t1059", "mapping", "kapak"],
+      answer: "MITRE ATT&CK saldırgan davranışlarını taktik ve tekniklere ayırır; log/kural kapsamındaki kör noktaları tespit etmek ve alarm senaryoları yazmak için kullanılır." },
+    { id: "threat_hunt", tags: ["threat hunting", "tehdit avcılığı", "hipotez", "av", "baseline"],
+      answer: "Threat hunting, alarm beklemeden varsayıma dayalı olarak loglarda (auth, DNS, process, proxy) gizli anomali ve persistence izleri aramaktır." },
+    { id: "honeypot", tags: ["honeypot", "tuzak", "aldatma", "canary", "decoy"],
+      answer: "Honeypot, saldırganların ilgisini çekip tekniklerini gözlemlemek için izole kurulan sahte servis/sistemdir; üretim ağına kesinlikle bağlanmamalıdır." },
+    { id: "brute", tags: ["brute", "force", "kaba kuvvet", "ssh", "failed password", "spraying", "stuffing"],
+      answer: "Brute-force tek hesap/hedefe yoğun deneme, password spraying çok hesaba az şifre, credential stuffing ise sızmış kombinasyonların tekrar kullanımıdır." },
+    { id: "http_codes", tags: ["401", "403", "404", "500", "http", "durum kodu", "status"],
+      answer: "401 yetkisiz kimlik, 403 yetki yetersizliği, 404 bulunamayan kaynak (yoğunsa dizin/endpoint taraması), 500 ise sunucu hatasıdır." },
+    { id: "web_xss", tags: ["xss", "cross site", "script", "csp", "cookie", "stored", "reflected"],
+      answer: "XSS, girdinin bağlama uygun encode edilmemesinden doğar; output encoding, HttpOnly cookie ve güçlü Content-Security-Policy (CSP) ile azaltılır." },
+    { id: "sqli", tags: ["sql", "sqli", "injection", "prepared", "parametreli", "veritabanı"],
+      answer: "SQL Injection sorgu yapısının kullanıcı girdisiyle bozulmasıdır; parameterized query / ORM ve en az yetkili DB hesabı temel savunmadır." },
+    { id: "csrf_ssrf", tags: ["csrf", "ssrf", "idor", "api", "yetkilendirme", "race"],
+      answer: "IDOR nesne erişim kontrolü eksikliğini, SSRF sunucunun iç ağa istek atmasını, CSRF oturum bazlı izinsiz işlemi, race condition ise eşzamanlılık açığını ifade eder." },
+    { id: "waf", tags: ["waf", "güvenlik duvarı", "web application firewall", "bypass", "kural"],
+      answer: "WAF web trafiğindeki imza ve anomali kalıplarını süzer; ancak uygulama yaması ve doğru auth/yetki tasarımının yerini tutmaz." },
+    { id: "firewall", tags: ["firewall", "acl", "nat", "vlan", "segmentasyon", "port", "tcp", "udp"],
+      answer: "VLAN ve ACL doğu-batı hareketini sınırlar; varsayılan-red (default deny) kuralı ve loglama olmadan ağ görünürlüğü eksik kalır." },
+    { id: "wireshark", tags: ["wireshark", "pcap", "paket", "analiz", "syn", "handshake", "dns"],
+      answer: "Wireshark/PCAP analizinde TCP handshake, yeniden iletimler, anormal DNS sorguları ve şifresiz/şüpheli protokol davranışları incelenir." },
+    { id: "burp", tags: ["burp", "proxy", "repeater", "intruder", "pentest", "sızma"],
+      answer: "Burp Suite HTTP istek/yanıtlarını yakalama, manipüle etme ve yetki/girdi testleri için kullanılır; yetkili kapsam dışında çalıştırılmaz." },
+    { id: "forensics", tags: ["adli bilişim", "forensics", "volatility", "ram", "disk", "autopsy", "ftk", "registry"],
+      answer: "Dijital adli bilişimde uçucu bellek (RAM/Volatility) önce toplanır; hash doğrulamasıyla imaj alınıp timeline ve registry izleri çıkarılır." },
+    { id: "vuln", tags: ["zafiyet", "cve", "cvss", "yama", "patch", "vm", "tarama"],
+      answer: "Zafiyet yönetiminde sadece CVSS puanına değil, varlığın kritikliğine, internet erişimine ve aktif istismar (KEV) durumuna göre yama önceliği verilir." },
+    { id: "iam_mfa", tags: ["mfa", "2fa", "iam", "least privilege", "en az yetki", "phishing", "kimlik"],
+      answer: "Phishing-resistant MFA (FIDO2/passkey) ve en az yetki (least privilege), hesap ele geçirme ve yanal hareket riskini ciddi biçimde düşürür." },
+    { id: "linux_win", tags: ["linux", "windows", "sysmon", "event", "powershell", "bash", "sudo"],
+      answer: "Windows tarafında Event Log + Sysmon, Linux tarafında auth/auditd/sudo kayıtları süreç oluşturma ve yetki yükseltme analizinin temelidir." },
+    { id: "ctf_lab", tags: ["ctf", "tryhackme", "hackviser", "lab", "pratik", "oda"],
+      answer: "TryHackMe ve Hackviser gibi platformlarda düzenli lab/CTF çözmek; saldırgan bakışını anlayıp savunma kuralı ve log tespiti kurmayı hızlandırır." },
+    { id: "iso_kvkk", tags: ["iso", "27001", "kvkk", "uyum", "risk", "politika", "denetim"],
+      answer: "ISO/IEC 27001 ve KVKK risk odaklı yönetim, varlık envanteri, erişim kontrolü ve olay bildirim süreçlerini kurumsallaştırır." },
+    { id: "lokasyon", tags: ["konum", "bursa", "kocaeli", "balıkesir", "remote", "hibrit", "uzaktan", "şehir"],
+      answer: "Bursa (Osmangazi) merkezliyim; Bursa içi, Kocaeli, Balıkesir ekseni ile hibrit veya remote pozisyonlara açığım." },
+    { id: "iletisim", tags: ["iletişim", "mail", "e-posta", "linkedin", "telefon", "numara", "ulaş", "cv"],
+      answer: "E-posta: dberkay330@gmail.com · LinkedIn: linkedin.com/in/berkaydeniz · GitHub: github.com/BerkayDeniz10 · Tel: +90 538 930 09 76." },
+    { id: "diller", tags: ["dil", "ingilizce", "almanca", "türkçe", "a2", "a1"],
+      answer: "Türkçe (Anadil), İngilizce (A2 — teknik doküman okuma/anlama gelişiyor), Almanca (A1)." },
+    { id: "ai_soc", tags: ["yapay zeka", "ai", "llm", "mcp", "ajan", "otomasyon", "soar"],
+      answer: "Yapay zeka ve otomasyon SOC'ta log özetleme ve zenginleştirmeyi hızlandırır; ancak halüsinasyon ve prompt injection riski nedeniyle insan onayı şarttır." },
+    { id: "malware", tags: ["zararlı", "malware", "fidye", "ransomware", "trojan", "sandbox"],
+      answer: "Ransomware/malware analizinde ilk adım izole etme, hash/davranış kontrolü ve yedek bütünlüğünü doğrulamaktır." },
+    { id: "dns_sec", tags: ["dns", "nxdomain", "tunnel", "doh", "dga"],
+      answer: "Yüksek NXDOMAIN oranı veya uzun/entropili alt alan adları DGA ya da DNS tunneling işareti olabilir." },
+    { id: "tls_cert", tags: ["ssl", "tls", "sertifika", "https", "pfx", "zincir"],
+      answer: "TLS/SSL yönetiminde zincir bütünlüğü, son kullanma takibi ve zayıf protokol/şifre takımlarının kapatılması kritik." },
+    { id: "backup", tags: ["yedek", "backup", "3-2-1", "kurtarma", "rto", "rpo"],
+      answer: "3-2-1 yedekleme ve değiştirilemez (immutable) kopyalar, fidye yazılım sonrası RTO/RPO hedeflerini tutturmanın omurgasıdır." }
   ];
 
+  const EXTRA_CHIPS = [
+    "DGS ve lisans hedefin ne?", "Wazuh ve SIEM deneyimin?", "Threat hunting nasıl yapılır?",
+    "XSS ve SQLi farkı nedir?", "DNS tunneling nedir?", "ISO 27001 ne sağlar?"
+  ];
+  let chipCursor = 0;
+
+  function normalizeTr(str){
+    return str.toLowerCase()
+      .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+      .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+      .replace(/[^a-z0-9\s+#.-]/g, " ");
+  }
+
   function getReply(q){
-    const text = q.trim();
-    if (!text) return "Bir soru yazarsan yardımcı olabilirim.";
-    if (/^(merhaba|selam|hey|hi|günaydın|iyi akşamlar)/i.test(text)){
-      return "Selam! Berkay'ın stajı, sertifikaları, projeleri veya genel siber güvenlik/SOC konuları hakkında sorabilirsin.";
+    const raw = q.trim();
+    if (!raw) return "Bir soru yazarsan yanıtlayabilirim.";
+    if (/^(merhaba|selam|hey|hi|günaydın|iyi akşamlar|nasılsın)/i.test(raw)){
+      return "Selam! CV'm, stajım, sertifikalarım, projelerim veya SOC/ağ/web güvenliği hakkında serbestçe soru sorabilirsin.";
     }
+    const norm = normalizeTr(raw);
+    const tokens = norm.split(/\s+/).filter(t => t.length > 1);
+
+    let best = null;
+    let bestScore = 0;
+
     for (const item of KB){
-      if (item.match.test(text)) return item.answer;
+      let score = 0;
+      for (const tag of item.tags){
+        const nt = normalizeTr(tag);
+        if (norm.includes(nt)) score += nt.length >= 4 ? 4 : 2;
+        for (const tok of tokens){
+          if (nt.startsWith(tok) || tok.startsWith(nt)) score += 1.5;
+        }
+      }
+      if (score > bestScore){ bestScore = score; best = item; }
     }
-    return "Bu soru hakkında doğrudan kayıtlı bilgim yok. Berkay'la ilgili özel bir şey sormak istersen dberkay330@gmail.com adresinden veya LinkedIn'den ulaşabilirsin. Staj, sertifikalar, projeler, 401/404, brute-force veya SIEM gibi konuları deneyebilirsin.";
+
+    if (best && bestScore >= 2.5) return best.answer;
+
+    return "Bu soru için doğrudan eşleşen bir kayıt bulamadım; staj, DGS, sertifika, proje, SIEM/Wazuh, MITRE, XSS/SQLi, DNS veya iletişim gibi konular sorabilirsin. Özel bir konu için dberkay330@gmail.com adresine ulaşabilirsin.";
   }
 
   function addMsg(text, who){
@@ -595,6 +651,18 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
       setTimeout(() => addMsg(getReply(q), "bot"), 180);
     });
   });
+
+  const moreBtn = document.createElement("button");
+  moreBtn.type = "button";
+  moreBtn.className = "chip-btn";
+  moreBtn.textContent = "↻ Öneri";
+  moreBtn.addEventListener("click", () => {
+    const q = EXTRA_CHIPS[chipCursor % EXTRA_CHIPS.length];
+    chipCursor++;
+    addMsg(q, "user");
+    setTimeout(() => addMsg(getReply(q), "bot"), 160);
+  });
+  document.getElementById("chatChips")?.appendChild(moreBtn);
 
   chatForm.addEventListener("submit", e => {
     e.preventDefault();
