@@ -65,11 +65,11 @@ dl{margin:0}dt{font-family:var(--mono);font-size:.8rem;color:var(--green);margin
 .proj-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .demo-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
 textarea.log-input{width:100%;min-height:175px;resize:vertical;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--mono);font-size:.82rem;line-height:1.55}
-.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .summary-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-family:var(--mono);font-size:.84rem}
 .summary-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(10,14,23,.65);border:1px solid var(--line)}
 .summary-list span:last-child{color:var(--cyan)}
-.hits{font-family:var(--mono);font-size:.8rem;color:var(--warn);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:10px 12px;max-height:140px;overflow:auto;white-space:pre-wrap}
+.hits{font-family:var(--mono);font-size:.8rem;color:var(--warn);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:10px 12px;max-height:150px;overflow:auto;white-space:pre-wrap}
 .cert{display:flex;flex-direction:column;gap:6px}.cert h3{font-size:.98rem;font-weight:600}.cert .org{margin:0}
 .contact{display:flex;flex-wrap:wrap;gap:14px}.contact a{flex:1 1 230px;display:block;color:var(--text)}
 .contact a:hover{border-color:var(--cyan);text-decoration:none}
@@ -178,36 +178,40 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <article class="card proj"><span class="date">12.2025</span><h3>Log Analyzer Tool</h3>
 <p>Büyük log dosyalarında manuel arama yapmak yerine kritik anahtar kelimeleri filtreleyerek güvenlik analistine rapor sunar.</p>
 <ul><li>Otomatik tarama: Belirtilen log dosyasını saniyeler içinde okur</li><li>Tehdit tespiti: Başarısız giriş denemelerini ve yetkisiz erişimleri yakalar</li><li>Raporlama: Şüpheli satırları terminal ekranında filtreleyerek gösterir</li></ul>
-<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/log-analyzer-tool" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="auth">Demoyu Aç</button></div></article>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/log-analyzer-tool" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="auth">Log Demosunu Aç</button></div></article>
 
 <article class="card proj"><span class="date">12.2025</span><h3>Simple Port Scanner</h3>
 <p>TCP protokolü üzerinden çalışan temel bir port tarama aracıdır. Belirlenen hedefteki açık portları tespit eder.</p>
 <ul><li>Hedef IP veya domain çözümleme</li><li>Belirlenen port aralığında TCP taraması</li><li>Hızlı sonuç için timeout yönetimi</li><li>Kullanıcı dostu komut satırı arayüzü</li></ul>
-<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/simple-port-scanner" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="web">Web Log Testi</button></div></article>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/simple-port-scanner" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="port">Port Demosunu Aç</button></div></article>
 </div>
 </section>
 
 <section id="demo" aria-labelledby="h-demo">
 <span class="tag">// etkileşimli demo</span>
-<h2 id="h-demo">Log Analyzer — Tarayıcı İçi Ön İzleme</h2>
-<p class="sub">Veri dışarı gönderilmeden çalışır. Örnek log yükle veya kendi log satırlarını yapıştırıp analiz et.</p>
+<h2 id="h-demo" data-demo-title>Log Analyzer — SSH / Auth Ön İzleme</h2>
+<p class="sub" data-demo-sub>Veri dışarı gönderilmeden çalışır. Mod seç, girdi yapıştır veya Analiz Et ile tara.</p>
+<div class="demo-actions" style="margin-bottom:14px" role="tablist" aria-label="Demo araçları">
+<button class="btn p sm" type="button" data-sample="auth" aria-selected="true">Log Analyzer (SSH/Auth)</button>
+<button class="btn s sm" type="button" data-sample="web" aria-selected="false">Web Erişim (401/404)</button>
+<button class="btn s sm" type="button" data-sample="port" aria-selected="false">Port Scanner (Örnek)</button>
+</div>
 <div class="demo-grid">
 <div class="card">
-<label for="logInput" class="tag" style="display:block;margin-bottom:8px">Log Girdisi</label>
+<label for="logInput" class="tag" style="display:block;margin-bottom:8px" id="inputLabel">Log / Tarama Girdisi</label>
 <textarea id="logInput" class="log-input"></textarea>
 <div class="demo-actions">
 <button class="btn p sm" type="button" id="runAnalyze">Analiz Et</button>
-<button class="btn s sm" type="button" data-sample="auth">SSH / Auth Örneği</button>
-<button class="btn s sm" type="button" data-sample="web">Web 401/404 Örneği</button>
 <button class="btn s sm" type="button" id="clearLog">Temizle</button>
+<span id="demoStatus" class="tag" style="margin-left:auto">Hazır</span>
 </div>
 </div>
 <div class="card">
 <h3 style="margin-bottom:12px">Özet Çıktı</h3>
 <ul class="summary-list">
-<li><span>Toplam Satır</span><span id="statTotal">0</span></li>
-<li><span>Şüpheli Satır</span><span id="statAlert">0</span></li>
-<li><span>Öne Çıkan IP</span><span id="statTopIp">-</span></li>
+<li><span id="lblMetric1">Toplam Satır</span><span id="statTotal">0</span></li>
+<li><span id="lblMetric2">Şüpheli Satır</span><span id="statAlert">0</span></li>
+<li><span id="lblMetric3">Öne Çıkan IP</span><span id="statTopIp">-</span></li>
 </ul>
 <div class="hits" id="alertLines">Analiz bekleniyor...</div>
 </div>
@@ -242,80 +246,185 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 </div>
 </section>
 </main>
-<footer>© 2026 Berkay Deniz </footer>
+<footer>© 2026 Berkay Deniz</footer>
 
 <script>
 (function(){
-  const SAMPLES = {
-    auth: [
-      "Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for invalid user admin from 185.220.101.47 port 51204 ssh2",
-      "Dec 20 19:40:04 soc-lab sshd[1022]: Failed password for root from 185.220.101.47 port 51218 ssh2",
-      "Dec 20 19:40:07 soc-lab sshd[1023]: Failed password for admin from 185.220.101.47 port 51232 ssh2",
-      "Dec 20 19:41:12 soc-lab sshd[1040]: Accepted publickey for berkay from 10.0.0.15 port 49810 ssh2",
-      "Dec 20 19:42:02 soc-lab sudo: pam_unix(sudo:auth): authentication failure; logname= uid=1000 user=berkay"
-    ].join("\n"),
-    web: [
-      "2026-12-20 19:45:10 5.188.206.14 POST /giris 401",
-      "2026-12-20 19:45:12 5.188.206.14 GET /admin 404",
-      "2026-12-20 19:45:13 5.188.206.14 GET /wp-login.php 404",
-      "2026-12-20 19:46:01 192.168.1.24 GET / 200"
-    ].join("\n")
+  const MODES = {
+    auth: {
+      title: "Log Analyzer — SSH / Auth Ön İzleme",
+      sub: "Kimlik doğrulama hatalarını ve tekrarlayan kaynak IP'leri tarar.",
+      label: "Auth / SSH Log Girdisi",
+      m1: "Toplam Satır",
+      m2: "Şüpheli Satır",
+      m3: "Öne Çıkan IP",
+      empty: "Analiz edilecek log satırı girin.",
+      none: "Şüpheli satır bulunamadı.",
+      kind: "log",
+      text: [
+        "Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for invalid user admin from 185.220.101.47 port 51204 ssh2",
+        "Dec 20 19:40:04 soc-lab sshd[1022]: Failed password for root from 185.220.101.47 port 51218 ssh2",
+        "Dec 20 19:40:07 soc-lab sshd[1023]: Failed password for admin from 185.220.101.47 port 51232 ssh2",
+        "Dec 20 19:41:12 soc-lab sshd[1040]: Accepted publickey for berkay from 10.0.0.15 port 49810 ssh2",
+        "Dec 20 19:42:02 soc-lab sudo: pam_unix(sudo:auth): authentication failure; logname= uid=1000 user=berkay"
+      ].join("\n")
+    },
+    web: {
+      title: "Web Erişim Denetleyicisi — 401 / 404 Ön İzleme",
+      sub: "Yetkisiz giriş denemeleri ve tarama üreten IP adreslerini özetler.",
+      label: "Web Erişim Log Girdisi",
+      m1: "Toplam İstek",
+      m2: "401/403/404 Sayısı",
+      m3: "Öne Çıkan IP",
+      empty: "Analiz edilecek web logu girin.",
+      none: "Şüpheli HTTP yanıtı bulunamadı.",
+      kind: "log",
+      text: [
+        "2026-12-20 19:45:10 5.188.206.14 POST /giris 401",
+        "2026-12-20 19:45:12 5.188.206.14 GET /admin 404",
+        "2026-12-20 19:45:13 5.188.206.14 GET /wp-login.php 404",
+        "2026-12-20 19:46:01 192.168.1.24 GET / 200"
+      ].join("\n")
+    },
+    port: {
+      title: "Simple Port Scanner — TCP Çıktı Ön İzleme",
+      sub: "Örnek TCP port tarama çıktısındaki açık/kritik servisleri özetler.",
+      label: "Port Tarama Çıktısı (Örnek)",
+      m1: "Taranan Port",
+      m2: "Açık / Riskli",
+      m3: "Kritik Port",
+      empty: "Taranacak port satırı girin.",
+      none: "Açık port bulunamadı.",
+      kind: "port",
+      text: [
+        "10.0.0.20:22/tcp open ssh",
+        "10.0.0.20:80/tcp open http",
+        "10.0.0.20:443/tcp open https",
+        "10.0.0.20:3389/tcp open rdp",
+        "10.0.0.20:8080/tcp closed http-alt"
+      ].join("\n")
+    }
   };
 
   const ALERT_RE = /(failed|invalid|unauthorized|401|403|404|authentication failure|brute)/i;
+  const OPEN_PORT_RE = /\bopen\b/i;
+  const RISK_PORT_RE = /\b(21|22|23|445|3389)\/tcp\b/i;
   const IP_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/;
 
+  let currentKey = "auth";
+
+  const titleEl = document.querySelector("[data-demo-title]");
+  const subEl = document.querySelector("[data-demo-sub]");
+  const inputLabel = document.getElementById("inputLabel");
+  const lblMetric1 = document.getElementById("lblMetric1");
+  const lblMetric2 = document.getElementById("lblMetric2");
+  const lblMetric3 = document.getElementById("lblMetric3");
   const input = document.getElementById("logInput");
   const runBtn = document.getElementById("runAnalyze");
   const clearBtn = document.getElementById("clearLog");
+  const statusEl = document.getElementById("demoStatus");
   const statTotal = document.getElementById("statTotal");
   const statAlert = document.getElementById("statAlert");
   const statTopIp = document.getElementById("statTopIp");
   const alertLines = document.getElementById("alertLines");
 
-  function analyze(){
+  function setModeUI(key){
+    const mode = MODES[key];
+    if (!mode) return;
+    currentKey = key;
+    if (titleEl) titleEl.textContent = mode.title;
+    if (subEl) subEl.textContent = mode.sub;
+    if (inputLabel) inputLabel.textContent = mode.label;
+    if (lblMetric1) lblMetric1.textContent = mode.m1;
+    if (lblMetric2) lblMetric2.textContent = mode.m2;
+    if (lblMetric3) lblMetric3.textContent = mode.m3;
+
+    document.querySelectorAll('[role="tablist"] [data-sample]').forEach(btn => {
+      const active = btn.getAttribute("data-sample") === key;
+      btn.classList.toggle("p", active);
+      btn.classList.toggle("s", !active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function flashButton(label){
+    const prev = runBtn.textContent;
+    runBtn.textContent = label;
+    setTimeout(() => { runBtn.textContent = prev; }, 900);
+  }
+
+  function analyze(sourceLabel){
+    const mode = MODES[currentKey] || MODES.auth;
     const lines = input.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const ipCounts = new Map();
-    const hits = [];
 
-    for (const line of lines){
-      if (ALERT_RE.test(line)){
-        hits.push(line);
-        const m = line.match(IP_RE);
-        if (m) ipCounts.set(m[0], (ipCounts.get(m[0]) || 0) + 1);
+    if (!lines.length){
+      statTotal.textContent = "0";
+      statAlert.textContent = "0";
+      statTopIp.textContent = "-";
+      alertLines.textContent = mode.empty;
+      if (statusEl) statusEl.textContent = sourceLabel || "Boş girdi";
+      return;
+    }
+
+    if (mode.kind === "port"){
+      const openLines = lines.filter(l => OPEN_PORT_RE.test(l));
+      const riskHit = openLines.find(l => RISK_PORT_RE.test(l));
+      const portMatch = riskHit ? riskHit.match(/(\d+\/tcp)/i) : null;
+      statTotal.textContent = String(lines.length);
+      statAlert.textContent = String(openLines.length);
+      statTopIp.textContent = portMatch ? portMatch[1] : "-";
+      alertLines.textContent = openLines.length ? openLines.join("\n") : mode.none;
+    } else {
+      const ipCounts = new Map();
+      const hits = [];
+      for (const line of lines){
+        if (ALERT_RE.test(line)){
+          hits.push(line);
+          const m = line.match(IP_RE);
+          if (m) ipCounts.set(m[0], (ipCounts.get(m[0]) || 0) + 1);
+        }
       }
+      let topIp = "-";
+      let maxCount = 0;
+      for (const [ip, cnt] of ipCounts.entries()){
+        if (cnt > maxCount){ maxCount = cnt; topIp = `${ip} (${cnt})`; }
+      }
+      statTotal.textContent = String(lines.length);
+      statAlert.textContent = String(hits.length);
+      statTopIp.textContent = topIp;
+      alertLines.textContent = hits.length ? hits.join("\n") : mode.none;
     }
 
-    let topIp = "-";
-    let maxCount = 0;
-    for (const [ip, cnt] of ipCounts.entries()){
-      if (cnt > maxCount){ maxCount = cnt; topIp = `${ip} (${cnt})`; }
-    }
-
-    statTotal.textContent = String(lines.length);
-    statAlert.textContent = String(hits.length);
-    statTopIp.textContent = topIp;
-    alertLines.textContent = hits.length ? hits.join("\n") : "Şüpheli satır bulunamadı.";
+    const now = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    if (statusEl) statusEl.textContent = `${sourceLabel || "Analiz edildi"} · ${now}`;
   }
 
   document.querySelectorAll("[data-sample]").forEach(el => {
     el.addEventListener("click", () => {
       const key = el.getAttribute("data-sample");
-      if (SAMPLES[key]){
-        input.value = SAMPLES[key];
-        analyze();
-        if (el.tagName === "BUTTON" && el.closest("#projeler")){
-          document.getElementById("demo").scrollIntoView({ behavior: "smooth" });
-        }
+      if (!MODES[key]) return;
+      setModeUI(key);
+      input.value = MODES[key].text;
+      analyze("Mod yüklendi");
+      if (el.tagName === "BUTTON" && el.closest("#projeler")){
+        document.getElementById("demo").scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  runBtn.addEventListener("click", analyze);
-  clearBtn.addEventListener("click", () => { input.value = ""; analyze(); });
+  runBtn.addEventListener("click", () => {
+    analyze("Analiz edildi");
+    flashButton("Analiz Edildi");
+  });
 
-  input.value = SAMPLES.auth;
-  analyze();
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    analyze("Temizlendi");
+  });
+
+  setModeUI("auth");
+  input.value = MODES.auth.text;
+  analyze("Hazır");
 })();
 </script>
 </body>
