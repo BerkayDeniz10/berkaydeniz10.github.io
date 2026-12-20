@@ -76,9 +76,10 @@ textarea.log-input{width:100%;min-height:165px;resize:vertical;background:var(--
 .summary-list span:last-child{color:var(--cyan)}
 .hits{font-family:var(--mono);font-size:.8rem;color:var(--warn);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:10px 12px;max-height:160px;overflow:auto;white-space:pre-wrap}
 .cheat-box{margin-top:18px}
-.cheat-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-family:var(--mono);font-size:.82rem;margin-top:12px}
-.cheat-item{padding:10px 12px;border-radius:8px;background:rgba(10,14,23,.65);border:1px solid var(--line)}
-.cheat-item strong{color:var(--cyan);display:block;margin-bottom:2px}
+.cheat-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));font-family:var(--mono);font-size:.8rem;margin-top:14px}
+.cheat-item{padding:10px 12px;border-radius:8px;background:rgba(10,14,23,.65);border:1px solid var(--line);line-height:1.45}
+.cheat-item strong{color:var(--cyan);display:block;margin-bottom:3px;word-break:break-word}
+.cheat-item span{color:var(--muted)}
 .triage-opts{display:grid;gap:8px;margin:12px 0}
 .triage-opt{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(10,14,23,.7);color:var(--text);font-size:.88rem;cursor:pointer}
 .triage-opt:hover{border-color:var(--cyan)}
@@ -263,8 +264,11 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <div class="demo-actions" style="margin-top:0">
 <span class="tag" data-i18n="cheatTitle">// SOC Hızlı Başvuru (Cheat Sheet)</span>
 <button class="btn p sm" type="button" data-cheat="ports">Portlar</button>
-<button class="btn s sm" type="button" data-cheat="http">HTTP</button>
+<button class="btn s sm" type="button" data-cheat="http">HTTP Kodları</button>
 <button class="btn s sm" type="button" data-cheat="cmds">Komutlar</button>
+<button class="btn s sm" type="button" data-cheat="win">Windows Event ID</button>
+<button class="btn s sm" type="button" data-cheat="mitre">MITRE ATT&amp;CK</button>
+<button class="btn s sm" type="button" data-cheat="detect">Tespit / Regex</button>
 </div>
 <div class="cheat-grid" id="cheatGrid"></div>
 </div>
@@ -439,14 +443,121 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 
   /* ===== 2) Cheat Sheet ===== */
   const CHEATS = {
-    ports: [["22/tcp", "SSH"], ["53/udp", "DNS"], ["80/443", "HTTP/HTTPS"], ["445/tcp", "SMB"], ["3389/tcp", "RDP"]],
-    http: [["401", "Unauthorized"], ["403", "Forbidden"], ["404", "Not Found / Scan"], ["429", "Rate Limit"], ["500", "Server Error"]],
-    cmds: [["grep -E", "Auth fail filter"], ["ss -tulpn", "Listening ports"], ["Get-WinEvent", "Windows logs"], ["sha256sum", "File integrity"], ["whois/dig", "IOC lookup"]]
+    ports: [
+      ["20/21 tcp", "FTP — Dosya transferi (şifresiz, brute-force riski)"],
+      ["22 tcp", "SSH / SFTP — Uzak yönetim (brute-force, key auth)"],
+      ["23 tcp", "Telnet — Şifresiz yönetim (kapatılmalı)"],
+      ["25 tcp", "SMTP — E-posta gönderimi (relay, phishing)"],
+      ["53 tcp/udp", "DNS — İsim çözümleme (DNS tunneling, DGA)"],
+      ["67/68 udp", "DHCP — IP dağıtımı (rogue DHCP riski)"],
+      ["69 udp", "TFTP — Şifresiz/kimliksiz dosya transferi"],
+      ["80 tcp", "HTTP — Şifresiz web trafiği"],
+      ["88 tcp/udp", "Kerberos — AD kimlik doğrulama (Golden Ticket)"],
+      ["110/995 tcp", "POP3 / POP3S — E-posta alımı"],
+      ["123 udp", "NTP — Zaman senkronizasyonu (amplification DDoS)"],
+      ["135 tcp", "MS-RPC — Windows uzak yordam çağrısı"],
+      ["137-139 tcp/udp", "NetBIOS — Eski Windows ağ paylaşımı"],
+      ["143/993 tcp", "IMAP / IMAPS — E-posta senkronizasyonu"],
+      ["161/162 udp", "SNMP — Ağ izleme (default community riski)"],
+      ["389/636 tcp", "LDAP / LDAPS — Dizin servisi (AD keşfi)"],
+      ["443 tcp", "HTTPS — TLS şifreli web trafiği"],
+      ["445 tcp", "SMB — Dosya paylaşımı (EternalBlue, lateral movement)"],
+      ["514 udp", "Syslog — Merkezi log gönderimi"],
+      ["1433 tcp", "MSSQL — Microsoft SQL Server"],
+      ["1521 tcp", "Oracle DB — Oracle veritabanı"],
+      ["3306 tcp", "MySQL / MariaDB — Veritabanı servisi"],
+      ["3389 tcp", "RDP — Uzak masaüstü (brute-force, BlueKeep)"],
+      ["5432 tcp", "PostgreSQL — Veritabanı servisi"],
+      ["5985/5986 tcp", "WinRM — Uzaktan PowerShell yönetimi"],
+      ["6379 tcp", "Redis — Bellek içi DB (yetkisiz erişim riski)"],
+      ["8080/8443 tcp", "HTTP-Alt / Proxy / Yönetim panelleri"],
+      ["9200 tcp", "Elasticsearch — SIEM/Log indeksi"]
+    ],
+    http: [
+      ["200 OK", "İstek başarılı — Normal yanıt"],
+      ["201 Created", "Yeni kaynak oluşturuldu (POST)"],
+      ["204 No Content", "Başarılı ama gövde yok"],
+      ["301 Moved Permanently", "Kalıcı yönlendirme"],
+      ["302 Found", "Geçici yönlendirme (Open Redirect kontrol et)"],
+      ["304 Not Modified", "Önbellekten kullanıldı"],
+      ["400 Bad Request", "Hatalı istek (bozuk payload / fuzzing olabilir)"],
+      ["401 Unauthorized", "Kimlik doğrulama yok/başarısız (brute-force)"],
+      ["403 Forbidden", "Kimlik var ama yetki yok (IDOR / bypass denemesi)"],
+      ["404 Not Found", "Kaynak yok (yoğunsa dizin/admin taraması)"],
+      ["405 Method Not Allowed", "İzin verilmeyen HTTP metodu"],
+      ["408 Request Timeout", "İstek zaman aşımına uğradı"],
+      ["413 Payload Too Large", "Büyük veri gönderimi (upload/DoS testi)"],
+      ["429 Too Many Requests", "Rate-limit tetiklendi (bot/brute-force)"],
+      ["500 Internal Server Error", "Sunucu hatası (SQLi/XSS/RCE izi olabilir)"],
+      ["502 Bad Gateway", "Üst sunucudan geçersiz yanıt"],
+      ["503 Service Unavailable", "Servis dışı / aşırı yük (DDoS belirtisi)"],
+      ["504 Gateway Timeout", "Üst sunucu zaman aşımı"]
+    ],
+    cmds: [
+      ["grep -rnE \"Failed|invalid\" /var/log/auth.log", "SSH başarısız girişlerini tara"],
+      ["awk '/Failed/{print $(NF-3)}' auth.log | sort | uniq -c | sort -nr", "En çok hata üreten IP'leri sırala"],
+      ["ss -tulpn", "Linux dinleyen portlar ve PID'ler"],
+      ["ps auxf", "Süreç ağacı (şüpheli parent-child)"],
+      ["lsof -i -P -n", "Aktif ağ bağlantısı olan süreçler"],
+      ["last -a / lastb", "Başarılı / başarısız oturum geçmişi"],
+      ["crontab -l && ls /etc/cron*", "Zamanlanmış görev (kalıcılık) kontrolü"],
+      ["find / -mtime -1 -type f 2>/dev/null", "Son 24 saatte değişen dosyalar"],
+      ["sha256sum dosya", "Dosya bütünlüğü / IOC hash üretimi"],
+      ["tcpdump -i eth0 -n port 53", "DNS trafiğini canlı yakala"],
+      ["dig +short domain.com / whois ip", "DNS ve IP/IOC sorgusu"],
+      ["Get-WinEvent -FilterHashtable @{LogName='Security';ID=4625}", "PowerShell başarısız giriş logları"],
+      ["Get-NetTCPConnection -State Listen", "Windows dinleyen portlar"],
+      ["Get-ScheduledTask | Where-Object {$_.State -eq 'Ready'}", "Windows zamanlanmış görevleri"],
+      ["netstat -ano", "Windows aktif bağlantı ve PID listesi"],
+      ["wmic process get processid,parentprocessid,commandline", "Komut satırlı süreç inceleme"]
+    ],
+    win: [
+      ["4624", "Başarılı oturum açma (Logon Type 2, 3, 10 önemli)"],
+      ["4625", "Başarısız oturum açma (Brute-force / Spraying)"],
+      ["4648", "Açık kimlik bilgisiyle oturum (RunAs / lateral)"],
+      ["4672", "Özel yönetici ayrıcalıkları atandı"],
+      ["4688", "Yeni süreç oluşturuldu (CommandLine kontrol et)"],
+      ["4698", "Zamanlanmış görev oluşturuldu (Persistence)"],
+      ["4720", "Yeni kullanıcı hesabı oluşturuldu"],
+      ["4728 / 4732", "Güvenlik/Yerel gruba üye eklendi (Admins?)"],
+      ["4740", "Kullanıcı hesabı kilitlendi (Account lockout)"],
+      ["4768 / 4769", "Kerberos TGT / TGS istendi (Kerberoasting)"],
+      ["4776", "NTLM kimlik doğrulama denemesi"],
+      ["1102", "Güvenlik denetim logu temizlendi (Anti-forensics)"],
+      ["7045", "Yeni Windows servisi yüklendi (Kalıcılık)"],
+      ["Sysmon 1", "Process Create (Hash + ParentImage + CmdLine)"],
+      ["Sysmon 3", "Network Connection (Dış IP / C2 kontrolü)"],
+      ["Sysmon 11 / 22", "FileCreate / DNS Query (Dropper & C2 domain)"]
+    ],
+    mitre: [
+      ["TA0001 · Initial Access", "T1566 Phishing, T1190 Public-Facing App"],
+      ["TA0002 · Execution", "T1059.001 PowerShell, T1204 User Execution"],
+      ["TA0003 · Persistence", "T1547.001 Run Keys, T1053 Scheduled Task"],
+      ["TA0004 · Privilege Escalation", "T1068 Exploitation, T1548 Abuse Elevation"],
+      ["TA0005 · Defense Evasion", "T1027 Obfuscated Files, T1070 Clear Logs"],
+      ["TA0006 · Credential Access", "T1110 Brute Force, T1003 OS Credential Dump"],
+      ["TA0007 · Discovery", "T1046 Network Scan, T1087 Account Discovery"],
+      ["TA0008 · Lateral Movement", "T1021.001 RDP, T1021.002 SMB/Admin Shares"],
+      ["TA0009 · Collection", "T1560 Archive Collected Data"],
+      ["TA0010 · Exfiltration", "T1041 Exfil Over C2, T1048 Alt Protocol"],
+      ["TA0011 · Command & Control", "T1071 App Layer Protocol, T1105 Ingress Tool"],
+      ["TA0040 · Impact", "T1486 Data Encrypted (Ransomware), T1490 Inhibit Recovery"]
+    ],
+    detect: [
+      ["Brute-Force / Spraying", "Aynı IP'den çoklu 4625 / Failed password veya tek şifreyle çoklu kullanıcı"],
+      ["Web Dizin Taraması", "Kısa sürede yüksek 404 sayısı (/admin, /wp-login.php, /.env)"],
+      ["SQL Injection İzleri", "UNION SELECT, ' OR 1=1--, sleep(), xp_cmdshell"],
+      ["XSS İzleri", "<script>, onerror=, onload=, javascript:, document.cookie"],
+      ["Path Traversal / LFI", "../../etc/passwd, ..\\..\\windows\\win.ini"],
+      ["PowerShell Şüpheli", "-enc, -EncodedCommand, -nop, -w hidden, IEX, DownloadString"],
+      ["DNS Tunneling", "Uzun rastgele subdomain, aşırı TXT / AAAA / NXDOMAIN"],
+      ["Double Extension", "fatura.pdf.exe, rapor.docx.scr (Phishing dropper)"]
+    ]
   };
   const cheatGrid = document.getElementById("cheatGrid");
   function renderCheat(k){
     const arr = CHEATS[k] || CHEATS.ports;
-    cheatGrid.innerHTML = arr.map(([a,b]) => `<div class="cheat-item"><strong>${a}</strong><span>${b}</span></div>`).join("");
+    cheatGrid.innerHTML = arr.map(([a,b]) => `<div class="cheat-item"><strong>${a.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</strong><span>${b.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</span></div>`).join("");
     document.querySelectorAll("[data-cheat]").forEach(btn => {
       const act = btn.getAttribute("data-cheat") === k;
       btn.classList.toggle("p", act); btn.classList.toggle("s", !act);
