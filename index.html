@@ -41,7 +41,9 @@ h2{font-size:1.7rem;margin-bottom:8px}
 .sub{color:var(--muted);margin:0 0 32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;backdrop-filter:blur(8px)}
 .hero{padding:96px 0 24px;max-width:760px}
-.hero h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.02em;margin:10px 0 12px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);color:#a7f3d0;font-family:var(--mono);font-size:.78rem;margin-bottom:10px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.hero h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.02em;margin:6px 0 12px}
 .role{font-family:var(--mono);color:var(--cyan);font-size:clamp(.9rem,2.6vw,1.05rem);margin:0 0 20px}
 .hero p.lead{color:var(--muted);font-size:1.05rem;max-width:62ch;margin:0 0 28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -73,11 +75,17 @@ textarea.log-input{width:100%;min-height:165px;resize:vertical;background:var(--
 .summary-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(10,14,23,.65);border:1px solid var(--line)}
 .summary-list span:last-child{color:var(--cyan)}
 .hits{font-family:var(--mono);font-size:.8rem;color:var(--warn);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:10px 12px;max-height:160px;overflow:auto;white-space:pre-wrap}
+.cheat-box{margin-top:18px}
+.cheat-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-family:var(--mono);font-size:.82rem;margin-top:12px}
+.cheat-item{padding:10px 12px;border-radius:8px;background:rgba(10,14,23,.65);border:1px solid var(--line)}
+.cheat-item strong{color:var(--cyan);display:block;margin-bottom:2px}
 .triage-opts{display:grid;gap:8px;margin:12px 0}
 .triage-opt{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(10,14,23,.7);color:var(--text);font-size:.88rem;cursor:pointer}
 .triage-opt:hover{border-color:var(--cyan)}
 .triage-fb{font-family:var(--mono);font-size:.82rem;padding:10px 12px;border-radius:8px;background:rgba(6,182,212,.09);border:1px solid rgba(6,182,212,.3);color:#a5f3fc}
 .cert{display:flex;flex-direction:column;gap:6px}.cert h3{font-size:.98rem;font-weight:600}.cert .org{margin:0}
+.cert[hidden]{display:none}
+.contact-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 .contact{display:flex;flex-wrap:wrap;gap:14px}.contact a{flex:1 1 230px;display:block;color:var(--text)}
 .contact a:hover{border-color:var(--cyan);text-decoration:none}
 .contact small{display:block;font-family:var(--mono);color:var(--green);font-size:.78rem}
@@ -132,6 +140,7 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 </header>
 <main id="icerik">
 <section class="hero" aria-labelledby="ad">
+<div class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="statusText">Çalışmaya Açık · Bursa / Balıkesir / Remote</span></div>
 <span class="tag" data-i18n="heroTag">Blue Team · SOC · Ağ Güvenliği</span>
 <h1 id="ad">Berkay Deniz</h1>
 <p class="role" data-i18n="heroRole">Jr. Siber Güvenlik Analisti &amp; Ağ Destek Uzman Adayı</p>
@@ -150,9 +159,9 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <p class="sub" data-i18n="aboutSub">Eğitim, saha deneyimi ve hedefler.</p>
 <div class="about">
 <div class="card">
-<p>Bandırma Onyedi Eylül Üniversitesi Gönen Meslek Yüksekokulu’nda Bilişim Güvenliği Teknolojisi ön lisans programını 3,31 / 4,00 genel not ortalamasıyla tamamladım.</p>
-<p>Osmangazi Belediyesi Bilgi İşlem Müdürlüğü’ndeki BT stajımla kurumsal altyapı, ağ güvenliği ve sistem yönetimi tarafında pratik saha deneyimi kazandım.</p>
-<p>Hedefim; siber güvenlik analizi, siber tehdit istihbaratı ve Blue Team alanlarında çalışmak. Teorik altyapımı olay müdahale senaryoları, log inceleme ve güvenlik analizleri üzerine yaptığım laboratuvar çalışmaları ve güncel eğitimlerle destekliyorum.</p>
+<p data-i18n="aboutP1">Bandırma Onyedi Eylül Üniversitesi Gönen Meslek Yüksekokulu’nda Bilişim Güvenliği Teknolojisi ön lisans programını 3,31 / 4,00 genel not ortalamasıyla tamamladım.</p>
+<p data-i18n="aboutP2">Osmangazi Belediyesi Bilgi İşlem Müdürlüğü’ndeki BT stajımla kurumsal altyapı, ağ güvenliği ve sistem yönetimi tarafında pratik saha deneyimi kazandım.</p>
+<p data-i18n="aboutP3">Hedefim; siber güvenlik analizi, siber tehdit istihbaratı ve Blue Team alanlarında çalışmak. Teorik altyapımı olay müdahale senaryoları, log inceleme ve güvenlik analizleri üzerine yaptığım laboratuvar çalışmaları ve güncel eğitimlerle destekliyorum.</p>
 </div>
 </div>
 </section>
@@ -164,20 +173,20 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <ol class="timeline">
 <li>
 <div class="date">02.2026 – 06.2026 · Osmangazi, Bursa</div>
-<h3>Bilgi İşlem ve Ağ Destek Stajyeri</h3>
+<h3 data-i18n="expRole1">Bilgi İşlem ve Ağ Destek Stajyeri</h3>
 <p class="org">Osmangazi Belediyesi Bilgi İşlem Müdürlüğü</p>
 <div class="card"><ul>
-<li><strong>Fiziksel ağ altyapısı ve kurulum:</strong> Kurumsal binalarda Cat6/RJ45 standartlarını uygulayarak 100 metrenin üzerinde ağ kablolaması, patch panel sonlandırmaları ve uç cihaz fiziksel bağlantılarını ekiple birlikte sahada gerçekleştirdim.</li>
-<li><strong>Teknik destek ve sorun giderme:</strong> 50’den fazla kurumsal kullanıcı ve uç cihazda internet erişim kesintilerini, IP çakışmalarını ve ethernet donanım arızalarını analiz ederek çözüm sağladım.</li>
-<li><strong>Güvenlik duvarı ve sistem denetimi:</strong> Kurumsal Coslat Firewall mimarisini, donanım bileşenlerini ve ağ trafiği kural dizilimlerini inceleyerek güvenlik politikalarının uygulanma süreçlerine aktif katkı sundum.</li>
-<li><strong>Bağımsız güvenlik laboratuvar çalışmaları:</strong> Tehdit avcılığı ve sızma testi yetkinliklerimi pekiştirmek için uygulamalı laboratuvar ortamlarında pratik simülasyonlar yürüttüm.</li>
+<li data-i18n="expB1"><strong>Fiziksel ağ altyapısı ve kurulum:</strong> Kurumsal binalarda Cat6/RJ45 standartlarını uygulayarak 100 metrenin üzerinde ağ kablolaması, patch panel sonlandırmaları ve uç cihaz fiziksel bağlantılarını ekiple birlikte sahada gerçekleştirdim.</li>
+<li data-i18n="expB2"><strong>Teknik destek ve sorun giderme:</strong> 50’den fazla kurumsal kullanıcı ve uç cihazda internet erişim kesintilerini, IP çakışmalarını ve ethernet donanım arızalarını analiz ederek çözüm sağladım.</li>
+<li data-i18n="expB3"><strong>Güvenlik duvarı ve sistem denetimi:</strong> Kurumsal Coslat Firewall mimarisini, donanım bileşenlerini ve ağ trafiği kural dizilimlerini inceleyerek güvenlik politikalarının uygulanma süreçlerine aktif katkı sundum.</li>
+<li data-i18n="expB4"><strong>Bağımsız güvenlik laboratuvar çalışmaları:</strong> Tehdit avcılığı ve sızma testi yetkinliklerimi pekiştirmek için uygulamalı laboratuvar ortamlarında pratik simülasyonlar yürüttüm.</li>
 </ul></div>
 </li>
 <li>
 <div class="date">09.2024 – 06.2026 · Gönen, Balıkesir</div>
-<h3>Bilişim Güvenliği Teknolojisi, Ön Lisans</h3>
+<h3 data-i18n="expRole2">Bilişim Güvenliği Teknolojisi, Ön Lisans</h3>
 <p class="org">Bandırma Onyedi Eylül Üniversitesi, Gönen Meslek Yüksekokulu</p>
-<div class="card"><ul><li>GANO: 3,31 / 4,00</li><li>Gönen Genç Vizyon Topluluğu üyeliği</li></ul></div>
+<div class="card"><ul><li data-i18n="expB5">GANO: 3,31 / 4,00</li><li data-i18n="expB6">Gönen Genç Vizyon Topluluğu üyeliği</li></ul></div>
 </li>
 </ol>
 </section>
@@ -187,11 +196,11 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <h2 id="h-yet" data-i18n="skillsTitle">Yetkinlikler &amp; Araçlar</h2>
 <p class="sub" data-i18n="skillsSub">Kullandığım araçlar ve teknolojiler.</p>
 <div class="grid">
-<div class="card"><div class="ch"><h3>Siber Güvenlik &amp; SOC</h3><span class="lvl">Yetkin</span></div>
+<div class="card"><div class="ch"><h3 data-i18n="sk1">Siber Güvenlik &amp; SOC</h3><span class="lvl" data-i18n="lvlPro">Yetkin</span></div>
 <div class="badges"><span class="badge">Burp Suite</span><span class="badge">Wireshark</span><span class="badge">Wazuh SOC Operations</span><span class="badge">Tehdit Avcılığı &amp; Honeypot</span><span class="badge">Kali Linux</span></div></div>
-<div class="card"><div class="ch"><h3>Ağ &amp; Altyapı Yönetimi</h3><span class="lvl">Temel</span></div>
+<div class="card"><div class="ch"><h3 data-i18n="sk2">Ağ &amp; Altyapı Yönetimi</h3><span class="lvl" data-i18n="lvlBase">Temel</span></div>
 <div class="badges"><span class="badge">Cisco Packet Tracer</span><span class="badge">Coslat Firewall</span><span class="badge">Altyapı &amp; Kablolama (Cat6/RJ45)</span><span class="badge">SIEM/XDR Altyapısı</span></div></div>
-<div class="card"><div class="ch"><h3>Yazılım &amp; Veritabanı</h3><span class="lvl">Temel</span></div>
+<div class="card"><div class="ch"><h3 data-i18n="sk3">Yazılım &amp; Veritabanı</h3><span class="lvl" data-i18n="lvlBase">Temel</span></div>
 <div class="badges"><span class="badge">Python</span><span class="badge">PowerShell</span><span class="badge">MySQL/MSSQL</span><span class="badge">PHP</span><span class="badge">C#</span></div></div>
 </div>
 </section>
@@ -202,19 +211,19 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <p class="sub" data-i18n="projSub">Güvenlik analizi için geliştirdiğim komut satırı araçları ve repo bağlantıları.</p>
 <div class="grid">
 <article class="card proj"><span class="date">12.2025</span><h3>Python Hash Generator</h3>
-<p>Girilen metin verilerini MD5, SHA-1 ve SHA-256 algoritmalarıyla hashler ve veri bütünlüğü kontrolü sağlar.</p>
-<ul><li>Çoklu algoritma: MD5, SHA-1, SHA-256 desteği</li><li>Hızlı dönüşüm: Metni anında hash string’e çevirir</li><li>Bütünlük doğrulama: Bir hash değerinin girilen metinle eşleşip eşleşmediğini kontrol eder</li></ul>
-<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/python-hash-generator" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="hash">Hash Demosunu Aç</button></div></article>
+<p data-i18n="p1Desc">Girilen metin verilerini MD5, SHA-1 ve SHA-256 algoritmalarıyla hashler ve veri bütünlüğü kontrolü sağlar.</p>
+<ul><li>MD5, SHA-1, SHA-256</li><li>Hash &amp; integrity check</li><li>CLI output</li></ul>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/python-hash-generator" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="hash">Hash Demo</button></div></article>
 
 <article class="card proj"><span class="date">12.2025</span><h3>Log Analyzer Tool</h3>
-<p>Büyük log dosyalarında manuel arama yapmak yerine kritik anahtar kelimeleri filtreleyerek güvenlik analistine rapor sunar.</p>
-<ul><li>Otomatik tarama: Belirtilen log dosyasını saniyeler içinde okur</li><li>Tehdit tespiti: Başarısız giriş denemelerini ve yetkisiz erişimleri yakalar</li><li>Raporlama: Şüpheli satırları terminal ekranında filtreleyerek gösterir</li></ul>
-<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/log-analyzer-tool" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="auth">Log Demosunu Aç</button></div></article>
+<p data-i18n="p2Desc">Büyük log dosyalarında manuel arama yapmak yerine kritik anahtar kelimeleri filtreleyerek güvenlik analistine rapor sunar.</p>
+<ul><li>Fast log scan</li><li>Failed auth / brute-force hits</li><li>Terminal summary</li></ul>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/log-analyzer-tool" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="auth">Log Demo</button></div></article>
 
 <article class="card proj"><span class="date">12.2025</span><h3>Simple Port Scanner</h3>
-<p>TCP protokolü üzerinden çalışan temel bir port tarama aracıdır. Belirlenen hedefteki açık portları tespit eder.</p>
-<ul><li>Hedef IP veya domain çözümleme</li><li>Belirlenen port aralığında TCP taraması</li><li>Hızlı sonuç için timeout yönetimi</li><li>Kullanıcı dostu komut satırı arayüzü</li></ul>
-<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/simple-port-scanner" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="port">Port Demosunu Aç</button></div></article>
+<p data-i18n="p3Desc">TCP protokolü üzerinden çalışan temel bir port tarama aracıdır. Belirlenen hedefteki açık portları tespit eder.</p>
+<ul><li>IP / domain resolve</li><li>TCP port range scan</li><li>Timeout control</li></ul>
+<div class="proj-links"><a class="btn s sm" href="https://github.com/BerkayDeniz10/simple-port-scanner" target="_blank" rel="noopener noreferrer">GitHub Repo</a><button class="btn p sm" type="button" data-sample="port">Port Demo</button></div></article>
 </div>
 </section>
 
@@ -249,6 +258,16 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <div class="hits" id="alertLines"></div>
 </div>
 </div>
+
+<div class="card cheat-box">
+<div class="demo-actions" style="margin-top:0">
+<span class="tag" data-i18n="cheatTitle">// SOC Hızlı Başvuru (Cheat Sheet)</span>
+<button class="btn p sm" type="button" data-cheat="ports">Portlar</button>
+<button class="btn s sm" type="button" data-cheat="http">HTTP</button>
+<button class="btn s sm" type="button" data-cheat="cmds">Komutlar</button>
+</div>
+<div class="cheat-grid" id="cheatGrid"></div>
+</div>
 </section>
 
 <section id="triage" aria-labelledby="h-triage">
@@ -271,22 +290,34 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 <span class="tag">// sertifikalar</span>
 <h2 id="h-sert" data-i18n="certTitle">Sertifikalar &amp; Eğitimler</h2>
 <p class="sub" data-i18n="certSub">Tamamladığım sertifika ve eğitim programları.</p>
-<div class="grid">
-<article class="card cert"><span class="date">05.2025</span><h3>Switching, Routing and Wireless Essentials</h3><p class="org">CCNA</p></article>
-<article class="card cert"><span class="date">01.2026</span><h3>Introduction to CyberSecurity</h3><p class="org">CISCO</p></article>
-<article class="card cert"><span class="date">01.2026</span><h3>Advent of Cyber 2025</h3><p class="org">TryHackMe</p></article>
-<article class="card cert"><span class="date">06.2026</span><h3>Web Application Firewall Certificate</h3><p class="org">NomTech Solutions</p></article>
-<article class="card cert"><span class="date">06.2026</span><h3>Network Security and Wazuh Open-Source SOC Operations</h3><p class="org">Bilişim Academy</p></article>
-<article class="card cert"><span class="date">06.2026</span><h3>Saldırgan Gözüyle Web Güvenliği-Rapplex</h3><p class="org">OZZACADEMY</p></article>
-<article class="card cert"><span class="date">09.2026</span><h3>Junior SOC Analyst</h3><p class="org">CyberExam | Certification</p></article>
-<article class="card cert"><span class="date">10.2026</span><h3>Dijital Dolandırıcılığa Karşı Farkındalık Eğitimi</h3><p class="org">Habitat Derneği</p></article>
+<div class="demo-actions" style="margin-bottom:16px" role="group" aria-label="Sertifika filtresi">
+<button class="btn p sm" type="button" data-cert-filter="all">Tümü</button>
+<button class="btn s sm" type="button" data-cert-filter="soc">SOC / SIEM</button>
+<button class="btn s sm" type="button" data-cert-filter="net">Ağ</button>
+<button class="btn s sm" type="button" data-cert-filter="web">Web</button>
+</div>
+<div class="grid" id="certGrid">
+<article class="card cert" data-cat="soc"><span>12.2026</span><h3>Oriana Certified SIEM Administrator (OCSA)</h3><p class="org">Oriana Akademi</p></article>
+<article class="card cert" data-cat="net"><span>05.2025</span><h3>Switching, Routing and Wireless Essentials</h3><p class="org">CCNA</p></article>
+<article class="card cert" data-cat="soc"><span>01.2026</span><h3>Introduction to CyberSecurity</h3><p class="org">CISCO</p></article>
+<article class="card cert" data-cat="soc"><span>01.2026</span><h3>Advent of Cyber 2025</h3><p class="org">TryHackMe</p></article>
+<article class="card cert" data-cat="web"><span>06.2026</span><h3>Web Application Firewall Certificate</h3><p class="org">NomTech Solutions</p></article>
+<article class="card cert" data-cat="soc"><span>06.2026</span><h3>Network Security and Wazuh Open-Source SOC Operations</h3><p class="org">Bilişim Academy</p></article>
+<article class="card cert" data-cat="web"><span>06.2026</span><h3>Saldırgan Gözüyle Web Güvenliği-Rapplex</h3><p class="org">OZZACADEMY</p></article>
+<article class="card cert" data-cat="soc"><span>09.2026</span><h3>Junior SOC Analyst</h3><p class="org">CyberExam | Certification</p></article>
+<article class="card cert" data-cat="web"><span>10.2026</span><h3>Dijital Dolandırıcılığa Karşı Farkındalık Eğitimi</h3><p class="org">Habitat Derneği</p></article>
 </div>
 </section>
 
 <section id="iletisim" aria-labelledby="h-ilet">
 <span class="tag">// iletişim</span>
+<div class="contact-bar">
+<div>
 <h2 id="h-ilet" data-i18n="contactTitle">İletişim</h2>
-<p class="sub" data-i18n="contactSub">Staj, iş fırsatları ve iş birlikleri için bana ulaşabilirsiniz.</p>
+<p class="sub" style="margin:0" data-i18n="contactSub">Staj, iş fırsatları ve iş birlikleri için bana ulaşabilirsiniz.</p>
+</div>
+<button class="btn s sm" type="button" id="copyEmailBtn" data-i18n="copyEmail">E-posta Kopyala</button>
+</div>
 <div class="contact">
 <a class="card" href="mailto:dberkay330@gmail.com"><small>E-posta</small>dberkay330@gmail.com</a>
 <a class="card" href="https://linkedin.com/in/berkaydeniz" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small>linkedin.com/in/berkaydeniz</a>
@@ -329,351 +360,224 @@ footer{padding:56px 20px 32px;color:var(--muted);font-size:.85rem;font-family:va
 
 <script>
 (function(){
-  /* ===== 1) Etkileşimli Demo (Auth, Web, Port, Hash) ===== */
+  /* ===== 1) Demo (Auth, Web, Port, Hash) ===== */
   const MODES = {
-    auth: {
-      title: "Log Analyzer — SSH / Auth Ön İzleme",
-      sub: "Kimlik doğrulama hatalarını ve tekrarlayan kaynak IP'leri tarar.",
-      label: "Auth / SSH Log Girdisi",
-      placeholder: "Örn: Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for root from 185.220.101.47 port 51204 ssh2",
-      m1: "Toplam Satır", m2: "Şüpheli Satır", m3: "Öne Çıkan IP",
-      empty: "Analiz edilecek log satırı girin.", none: "Şüpheli satır bulunamadı.", kind: "log",
-      text: "Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for invalid user admin from 185.220.101.47 port 51204 ssh2\nDec 20 19:40:04 soc-lab sshd[1022]: Failed password for root from 185.220.101.47 port 51218 ssh2\nDec 20 19:40:07 soc-lab sshd[1023]: Failed password for admin from 185.220.101.47 port 51232 ssh2\nDec 20 19:41:12 soc-lab sshd[1040]: Accepted publickey for berkay from 10.0.0.15 port 49810 ssh2"
-    },
-    web: {
-      title: "Web Erişim Denetleyicisi — 401 / 404 Ön İzleme",
-      sub: "Yetkisiz giriş denemeleri ve tarama üreten IP adreslerini özetler.",
-      label: "Web Erişim Log Girdisi",
-      placeholder: "Örn: 2026-12-20 19:45:10 5.188.206.14 POST /giris 401",
-      m1: "Toplam İstek", m2: "401/403/404 Sayısı", m3: "Öne Çıkan IP",
-      empty: "Analiz edilecek web logu girin.", none: "Şüpheli HTTP yanıtı bulunamadı.", kind: "log",
-      text: "2026-12-20 19:45:10 5.188.206.14 POST /giris 401\n2026-12-20 19:45:12 5.188.206.14 GET /admin 404\n2026-12-20 19:45:13 5.188.206.14 GET /wp-login.php 404\n2026-12-20 19:46:01 192.168.1.24 GET / 200"
-    },
-    port: {
-      title: "Simple Port Scanner — TCP Çıktı Ön İzleme",
-      sub: "TCP port tarama çıktısındaki açık ve kritik servisleri özetler.",
-      label: "Port Tarama Çıktısı",
-      placeholder: "Örn: 10.0.0.20:22/tcp open ssh",
-      m1: "Taranan Port", m2: "Açık / Riskli", m3: "Kritik Port",
-      empty: "Taranacak port satırı girin.", none: "Açık port bulunamadı.", kind: "port",
-      text: "10.0.0.20:22/tcp open ssh\n10.0.0.20:80/tcp open http\n10.0.0.20:443/tcp open https\n10.0.0.20:3389/tcp open rdp\n10.0.0.20:8080/tcp closed http-alt"
-    },
-    hash: {
-      title: "Python Hash Generator — Tarayıcı İçi Özet",
-      sub: "Metin girdisi için SHA-256 ve SHA-1 özetini yerel olarak hesaplar.",
-      label: "Hashlenecek Metin",
-      placeholder: "Örn: berkay-deniz-soc-report",
-      m1: "Karakter", m2: "Algoritma", m3: "Durum",
-      empty: "Hashlenecek metin girin.", none: "Çıktı yok.", kind: "hash",
-      text: "berkay-deniz-soc-report"
-    }
+    auth: { title: "Log Analyzer — SSH / Auth Ön İzleme", sub: "Kimlik doğrulama hatalarını ve tekrarlayan kaynak IP'leri tarar.", label: "Auth / SSH Log Girdisi", placeholder: "Failed password...", m1: "Toplam Satır", m2: "Şüpheli Satır", m3: "Öne Çıkan IP", empty: "Log satırı girin.", none: "Şüpheli satır yok.", kind: "log", text: "Dec 20 19:40:01 soc-lab sshd[1021]: Failed password for root from 185.220.101.47 port 51204 ssh2\nDec 20 19:40:04 soc-lab sshd[1022]: Failed password for admin from 185.220.101.47 port 51218 ssh2\nDec 20 19:41:12 soc-lab sshd[1040]: Accepted publickey for berkay from 10.0.0.15 port 49810 ssh2" },
+    web: { title: "Web Erişim Denetleyicisi — 401 / 404 Ön İzleme", sub: "Yetkisiz giriş ve tarama üreten IP'leri özetler.", label: "Web Erişim Log Girdisi", placeholder: "POST /giris 401", m1: "Toplam İstek", m2: "401/403/404", m3: "Öne Çıkan IP", empty: "Web logu girin.", none: "Şüpheli yanıt yok.", kind: "log", text: "2026-12-20 19:45:10 5.188.206.14 POST /giris 401\n2026-12-20 19:45:12 5.188.206.14 GET /admin 404\n2026-12-20 19:46:01 192.168.1.24 GET / 200" },
+    port: { title: "Simple Port Scanner — TCP Çıktı Ön İzleme", sub: "Açık ve kritik portları özetler.", label: "Port Tarama Çıktısı", placeholder: "10.0.0.20:22/tcp open ssh", m1: "Taranan Port", m2: "Açık / Riskli", m3: "Kritik Port", empty: "Port satırı girin.", none: "Açık port yok.", kind: "port", text: "10.0.0.20:22/tcp open ssh\n10.0.0.20:80/tcp open http\n10.0.0.20:443/tcp open https\n10.0.0.20:3389/tcp open rdp" },
+    hash: { title: "Python Hash Generator — Tarayıcı İçi Özet", sub: "Yerel SHA-256 ve SHA-1 hesaplar.", label: "Hashlenecek Metin", placeholder: "berkay-deniz-soc-report", m1: "Karakter", m2: "Algoritma", m3: "Durum", empty: "Metin girin.", none: "Çıktı yok.", kind: "hash", text: "berkay-deniz-soc-report" }
   };
-
   const ALERT_RE = /(failed|invalid|unauthorized|401|403|404|authentication failure|brute)/i;
   const OPEN_PORT_RE = /\bopen\b/i;
   const RISK_PORT_RE = /\b(21|22|23|445|3389)\/tcp\b/i;
   const IP_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/;
-
   let currentKey = "auth";
-  const demoGrid = document.getElementById("demoGrid");
-  const resultCard = document.getElementById("resultCard");
-  const titleEl = document.querySelector("[data-demo-title]");
-  const subEl = document.querySelector("[data-demo-sub]");
-  const inputLabel = document.getElementById("inputLabel");
-  const lblMetric1 = document.getElementById("lblMetric1");
-  const lblMetric2 = document.getElementById("lblMetric2");
-  const lblMetric3 = document.getElementById("lblMetric3");
-  const input = document.getElementById("logInput");
-  const runBtn = document.getElementById("runAnalyze");
-  const sampleBtn = document.getElementById("loadSample");
-  const clearBtn = document.getElementById("clearLog");
+  const demoGrid = document.getElementById("demoGrid"), resultCard = document.getElementById("resultCard");
+  const input = document.getElementById("logInput"), runBtn = document.getElementById("runAnalyze");
+  const sampleBtn = document.getElementById("loadSample"), clearBtn = document.getElementById("clearLog");
   const statusEl = document.getElementById("demoStatus");
-  const statTotal = document.getElementById("statTotal");
-  const statAlert = document.getElementById("statAlert");
-  const statTopIp = document.getElementById("statTopIp");
-  const alertLines = document.getElementById("alertLines");
 
   async function digestHex(algo, text){
-    const buf = new TextEncoder().encode(text);
-    const hashBuf = await crypto.subtle.digest(algo, buf);
-    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    const buf = await crypto.subtle.digest(algo, new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
   }
-
-  function hideResult(statusText){
-    resultCard.hidden = true;
-    demoGrid.classList.remove("has-result");
-    if (statusEl) statusEl.textContent = statusText || "Girdi bekleniyor";
-  }
-
-  function setModeUI(key, clearInput){
-    const mode = MODES[key];
-    if (!mode) return;
-    currentKey = key;
-    if (titleEl) titleEl.textContent = mode.title;
-    if (subEl) subEl.textContent = mode.sub;
-    if (inputLabel) inputLabel.textContent = mode.label;
-    if (lblMetric1) lblMetric1.textContent = mode.m1;
-    if (lblMetric2) lblMetric2.textContent = mode.m2;
-    if (lblMetric3) lblMetric3.textContent = mode.m3;
-    input.placeholder = mode.placeholder;
-    if (clearInput) input.value = "";
+  function hideResult(t){ resultCard.hidden = true; demoGrid.classList.remove("has-result"); statusEl.textContent = t || "Girdi bekleniyor"; }
+  function setModeUI(key, clear){
+    const m = MODES[key]; if (!m) return; currentKey = key;
+    document.querySelector("[data-demo-title]").textContent = m.title;
+    document.querySelector("[data-demo-sub]").textContent = m.sub;
+    document.getElementById("inputLabel").textContent = m.label;
+    document.getElementById("lblMetric1").textContent = m.m1;
+    document.getElementById("lblMetric2").textContent = m.m2;
+    document.getElementById("lblMetric3").textContent = m.m3;
+    input.placeholder = m.placeholder; if (clear) input.value = "";
     document.querySelectorAll('[role="tablist"] [data-sample]').forEach(btn => {
-      const active = btn.getAttribute("data-sample") === key;
-      btn.classList.toggle("p", active);
-      btn.classList.toggle("s", !active);
-      btn.setAttribute("aria-selected", String(active));
+      const a = btn.getAttribute("data-sample") === key;
+      btn.classList.toggle("p", a); btn.classList.toggle("s", !a); btn.setAttribute("aria-selected", String(a));
     });
     hideResult("Girdi bekleniyor");
   }
-
   async function analyze(){
-    const mode = MODES[currentKey] || MODES.auth;
-    const raw = input.value;
-    resultCard.hidden = false;
-    demoGrid.classList.add("has-result");
-
+    const m = MODES[currentKey] || MODES.auth, raw = input.value;
+    resultCard.hidden = false; demoGrid.classList.add("has-result");
     if (!raw.trim()){
-      statTotal.textContent = "0"; statAlert.textContent = "0"; statTopIp.textContent = "-";
-      alertLines.textContent = mode.empty;
-      if (statusEl) statusEl.textContent = "Boş girdi";
-      return;
+      statTotal.textContent = "0"; statAlert.textContent = "0"; statTopIp.textContent = "-"; alertLines.textContent = m.empty; return;
     }
-
-    if (mode.kind === "hash"){
-      const sha256 = await digestHex("SHA-256", raw);
-      const sha1 = await digestHex("SHA-1", raw);
-      statTotal.textContent = String(raw.length);
-      statAlert.textContent = "SHA-256 / SHA-1";
-      statTopIp.textContent = "OK";
-      alertLines.textContent = `SHA-256: ${sha256}\nSHA-1:   ${sha1}`;
-    } else if (mode.kind === "port"){
+    if (m.kind === "hash"){
+      const s256 = await digestHex("SHA-256", raw), s1 = await digestHex("SHA-1", raw);
+      statTotal.textContent = String(raw.length); statAlert.textContent = "SHA-256 / SHA-1"; statTopIp.textContent = "OK";
+      alertLines.textContent = `SHA-256: ${s256}\nSHA-1:   ${s1}`;
+    } else if (m.kind === "port"){
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const openLines = lines.filter(l => OPEN_PORT_RE.test(l));
       const riskHit = openLines.find(l => RISK_PORT_RE.test(l));
-      const portMatch = riskHit ? riskHit.match(/(\d+\/tcp)/i) : null;
-      statTotal.textContent = String(lines.length);
-      statAlert.textContent = String(openLines.length);
-      statTopIp.textContent = portMatch ? portMatch[1] : "-";
-      alertLines.textContent = openLines.length ? openLines.join("\n") : mode.none;
+      const pm = riskHit ? riskHit.match(/(\d+\/tcp)/i) : null;
+      statTotal.textContent = String(lines.length); statAlert.textContent = String(openLines.length); statTopIp.textContent = pm ? pm[1] : "-";
+      alertLines.textContent = openLines.length ? openLines.join("\n") : m.none;
     } else {
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const ipCounts = new Map();
-      const hits = [];
-      for (const line of lines){
-        if (ALERT_RE.test(line)){
-          hits.push(line);
-          const m = line.match(IP_RE);
-          if (m) ipCounts.set(m[0], (ipCounts.get(m[0]) || 0) + 1);
-        }
+      const ipCounts = new Map(), hits = [];
+      for (const l of lines){
+        if (ALERT_RE.test(l)){ hits.push(l); const ip = l.match(IP_RE); if (ip) ipCounts.set(ip[0], (ipCounts.get(ip[0]) || 0) + 1); }
       }
-      let topIp = "-", maxCount = 0;
-      for (const [ip, cnt] of ipCounts.entries()){
-        if (cnt > maxCount){ maxCount = cnt; topIp = `${ip} (${cnt})`; }
-      }
-      statTotal.textContent = String(lines.length);
-      statAlert.textContent = String(hits.length);
-      statTopIp.textContent = topIp;
-      alertLines.textContent = hits.length ? hits.join("\n") : mode.none;
+      let topIp = "-", max = 0;
+      for (const [ip, c] of ipCounts.entries()) if (c > max){ max = c; topIp = `${ip} (${c})`; }
+      statTotal.textContent = String(lines.length); statAlert.textContent = String(hits.length); statTopIp.textContent = topIp;
+      alertLines.textContent = hits.length ? hits.join("\n") : m.none;
     }
-    const now = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    if (statusEl) statusEl.textContent = `Analiz edildi · ${now}`;
+    statusEl.textContent = `Analiz edildi · ${new Date().toLocaleTimeString("tr-TR", { hour:"2-digit", minute:"2-digit", second:"2-digit" })}`;
   }
-
-  document.querySelectorAll("[data-sample]").forEach(el => {
-    el.addEventListener("click", () => {
-      const key = el.getAttribute("data-sample");
-      if (!MODES[key]) return;
-      setModeUI(key, true);
-      if (el.tagName === "BUTTON" && el.closest("#projeler")){
-        document.getElementById("demo").scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
-  sampleBtn.addEventListener("click", () => {
-    input.value = (MODES[currentKey] || MODES.auth).text;
-    hideResult("Örnek yüklendi — Analiz Et'e bas");
-  });
-  runBtn.addEventListener("click", async () => {
-    await analyze();
-    const prev = runBtn.textContent;
-    runBtn.textContent = "Analiz Edildi";
-    setTimeout(() => { runBtn.textContent = prev; }, 900);
-  });
+  document.querySelectorAll("[data-sample]").forEach(el => el.addEventListener("click", () => {
+    const k = el.getAttribute("data-sample"); if (!MODES[k]) return;
+    setModeUI(k, true);
+    if (el.tagName === "BUTTON" && el.closest("#projeler")) document.getElementById("demo").scrollIntoView({ behavior:"smooth" });
+  }));
+  sampleBtn.addEventListener("click", () => { input.value = (MODES[currentKey] || MODES.auth).text; hideResult("Örnek yüklendi"); });
+  runBtn.addEventListener("click", async () => { await analyze(); });
   clearBtn.addEventListener("click", () => { input.value = ""; hideResult("Temizlendi"); });
   setModeUI("auth", true);
 
-  /* ===== 2) Triage Mini Senaryosu ===== */
-  const TRIAGES = [
-    {
-      prompt: "Bastion SSH sunucusunda 2 dakikada 25 başarısız root denemesi görüldü.",
-      log: "Failed password for root from 185.220.101.47 port 51204 ssh2",
-      opts: [
-        { text: "True Positive — Brute-force; IP'yi engelle ve SSH anahtar/MFA kontrol et.", ok: true },
-        { text: "False Positive — Yoksay, normal kullanıcı davranışıdır.", ok: false }
-      ],
-      fbOk: "Doğru: Yüksek tekrarlı başarısız root denemesi brute-force göstergesidir."
-    },
-    {
-      prompt: "İç ağdaki patch sunucusu bakım penceresinde zamanlanmış güncelleme indirdi.",
-      log: "GET /repo/updates-2026-12.cab 200 (10.0.0.5 -> WSUS)",
-      opts: [
-        { text: "False Positive / Beklenen — Bakım penceresi ve kaynak doğrulandıktan sonra kapat.", ok: true },
-        { text: "True Positive — Tüm ağı derhal izole et.", ok: false }
-      ],
-      fbOk: "Doğru: Bağlam ve kaynak doğrulamasıyla gereksiz kesinti önlenir."
-    },
-    {
-      prompt: "Dış IP'den /admin ve /wp-login.php yollarına yoğun 404 istekleri geliyor.",
-      log: "5.188.206.14 GET /wp-login.php 404",
-      opts: [
-        { text: "Keşif / Tarama — WAF/rate-limit kuralı kontrol et ve oturum loglarını incele.", ok: true },
-        { text: "Donanım Arızası — Switch portunu kapat.", ok: false }
-      ],
-      fbOk: "Doğru: Dizin taraması tespitinde WAF/rate-limit ve auth korelasyonu önceliklidir."
-    }
-  ];
-  let tIdx = 0;
-  const tStep = document.getElementById("triageStep");
-  const tPrompt = document.getElementById("triagePrompt");
-  const tLog = document.getElementById("triageLog");
-  const tOpts = document.getElementById("triageOpts");
-  const tFb = document.getElementById("triageFb");
-
-  function renderTriage(){
-    const item = TRIAGES[tIdx];
-    tStep.textContent = `Senaryo ${tIdx + 1} / ${TRIAGES.length}`;
-    tPrompt.textContent = item.prompt;
-    tLog.textContent = item.log;
-    tFb.textContent = "Bir seçenek belirle.";
-    tOpts.innerHTML = "";
-    item.opts.forEach(o => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "triage-opt";
-      b.textContent = o.text;
-      b.addEventListener("click", () => {
-        tFb.textContent = o.ok ? item.fbOk : "Eksik: Log bağlamını (IP, sıklık ve hedef) tekrar değerlendir.";
-      });
-      tOpts.appendChild(b);
+  /* ===== 2) Cheat Sheet ===== */
+  const CHEATS = {
+    ports: [["22/tcp", "SSH"], ["53/udp", "DNS"], ["80/443", "HTTP/HTTPS"], ["445/tcp", "SMB"], ["3389/tcp", "RDP"]],
+    http: [["401", "Unauthorized"], ["403", "Forbidden"], ["404", "Not Found / Scan"], ["429", "Rate Limit"], ["500", "Server Error"]],
+    cmds: [["grep -E", "Auth fail filter"], ["ss -tulpn", "Listening ports"], ["Get-WinEvent", "Windows logs"], ["sha256sum", "File integrity"], ["whois/dig", "IOC lookup"]]
+  };
+  const cheatGrid = document.getElementById("cheatGrid");
+  function renderCheat(k){
+    const arr = CHEATS[k] || CHEATS.ports;
+    cheatGrid.innerHTML = arr.map(([a,b]) => `<div class="cheat-item"><strong>${a}</strong><span>${b}</span></div>`).join("");
+    document.querySelectorAll("[data-cheat]").forEach(btn => {
+      const act = btn.getAttribute("data-cheat") === k;
+      btn.classList.toggle("p", act); btn.classList.toggle("s", !act);
     });
   }
-  document.getElementById("nextTriage").addEventListener("click", () => {
-    tIdx = (tIdx + 1) % TRIAGES.length;
-    renderTriage();
+  document.querySelectorAll("[data-cheat]").forEach(b => b.addEventListener("click", () => renderCheat(b.getAttribute("data-cheat"))));
+  renderCheat("ports");
+
+  /* ===== 3) Sertifika Filtresi (kartları ayırmadan) ===== */
+  document.querySelectorAll("[data-cert-filter]").forEach(btn => btn.addEventListener("click", () => {
+    const f = btn.getAttribute("data-cert-filter");
+    document.querySelectorAll("[data-cert-filter]").forEach(b => {
+      const act = b === btn; b.classList.toggle("p", act); b.classList.toggle("s", !act);
+    });
+    document.querySelectorAll("#certGrid .cert").forEach(card => {
+      card.hidden = !(f === "all" || card.getAttribute("data-cat") === f);
+    });
+  }));
+
+  /* ===== 4) E-posta Kopyala ===== */
+  const copyBtn = document.getElementById("copyEmailBtn");
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("dberkay330@gmail.com"); } catch(_) {}
+    const prev = copyBtn.textContent;
+    copyBtn.textContent = lang === "en" ? "Copied!" : "Kopyalandı!";
+    setTimeout(() => { copyBtn.textContent = prev; }, 1400);
   });
+
+  /* ===== 5) Triage ===== */
+  const TRIAGES = [
+    { prompt: "Bastion SSH sunucusunda 2 dakikada 25 başarısız root denemesi görüldü.", log: "Failed password for root from 185.220.101.47 port 51204 ssh2", opts: [{ text:"True Positive — Brute-force; IP'yi engelle ve MFA kontrol et.", ok:true }, { text:"False Positive — Yoksay.", ok:false }], fbOk:"Doğru: Tekrarlı başarısız SSH denemeleri brute-force göstergesidir." },
+    { prompt: "İç ağdaki patch sunucusu bakım penceresinde güncelleme indirdi.", log: "GET /repo/updates-2026-12.cab 200 (10.0.0.5 -> WSUS)", opts: [{ text:"False Positive / Beklenen — Bakım penceresini doğrulayıp kapat.", ok:true }, { text:"True Positive — Tüm ağı izole et.", ok:false }], fbOk:"Doğru: Bağlam doğrulaması gereksiz kesintiyi önler." },
+    { prompt: "Dış IP'den /admin ve /wp-login.php yollarına yoğun 404 istekleri geliyor.", log: "5.188.206.14 GET /wp-login.php 404", opts: [{ text:"Keşif / Tarama — WAF/rate-limit kontrol et.", ok:true }, { text:"Donanım Arızası — Switch portunu kapat.", ok:false }], fbOk:"Doğru: Dizin taramasında WAF/rate-limit önceliklidir." }
+  ];
+  let tIdx = 0;
+  function renderTriage(){
+    const item = TRIAGES[tIdx];
+    document.getElementById("triageStep").textContent = `Senaryo ${tIdx + 1} / ${TRIAGES.length}`;
+    document.getElementById("triagePrompt").textContent = item.prompt;
+    document.getElementById("triageLog").textContent = item.log;
+    document.getElementById("triageFb").textContent = "Bir seçenek belirle.";
+    const opts = document.getElementById("triageOpts"); opts.innerHTML = "";
+    item.opts.forEach(o => {
+      const b = document.createElement("button"); b.type="button"; b.className="triage-opt"; b.textContent=o.text;
+      b.addEventListener("click", () => { document.getElementById("triageFb").textContent = o.ok ? item.fbOk : "Eksik: Log bağlamını tekrar kontrol et."; });
+      opts.appendChild(b);
+    });
+  }
+  document.getElementById("nextTriage").addEventListener("click", () => { tIdx = (tIdx + 1) % TRIAGES.length; renderTriage(); });
   renderTriage();
 
-  /* ===== 3) TR / EN Dil Anahtarı ===== */
+  /* ===== 6) Tam TR / EN Çeviri ===== */
   const I18N = {
     en: {
-      navAbout: "About", navExp: "Experience", navSkills: "Skills", navProj: "Projects",
-      navDemo: "Demo", navTriage: "Triage", navCert: "Certs", navContact: "Contact",
-      heroTag: "Blue Team · SOC · Network Security",
-      heroRole: "Jr. Cybersecurity Analyst & Network Support Candidate",
-      heroLead: "Information Security Technology graduate focused on cybersecurity analysis, threat intelligence, log review, and Blue Team labs.",
-      btnProj: "View Projects", btnDemo: "Live Demo", btnCv: "Download CV (PDF)", btnContact: "Contact",
-      aboutTitle: "About", aboutSub: "Education, field experience, and goals.",
-      expTitle: "Experience & Education", expSub: "Internship and academic background.",
-      skillsTitle: "Skills & Tools", skillsSub: "Tools and technologies I use.",
-      projTitle: "Projects & Labs", projSub: "CLI tools built for security analysis and repository links.",
-      triageTitle: "SOC Triage Mini Scenario", triageSub: "Interview-style decision check: review the log and pick the first action.",
-      certTitle: "Certifications & Training", certSub: "Completed courses and certifications.",
-      contactTitle: "Contact", contactSub: "Reach out for internships, roles, and collaborations."
+      navAbout:"About", navExp:"Experience", navSkills:"Skills", navProj:"Projects", navDemo:"Demo", navTriage:"Triage", navCert:"Certs", navContact:"Contact",
+      statusText:"Open to Work · Bursa / Balıkesir / Remote",
+      heroTag:"Blue Team · SOC · Network Security",
+      heroRole:"Jr. Cybersecurity Analyst & Network Support Candidate",
+      heroLead:"Information Security Technology graduate focused on cybersecurity analysis, threat intelligence, log review, and Blue Team labs.",
+      btnProj:"View Projects", btnDemo:"Live Demo", btnCv:"Download CV (PDF)", btnContact:"Contact",
+      aboutTitle:"About", aboutSub:"Education, field experience, and goals.",
+      aboutP1:"Graduated in Information Security Technology (Associate Degree, GPA 3.31/4.00) from Bandırma Onyedi Eylül University, Gönen Vocational School.",
+      aboutP2:"Gained hands-on infrastructure, network security, and system support experience during my IT internship at Osmangazi Municipality.",
+      aboutP3:"Targeting SOC analysis, cyber threat intelligence, and Blue Team roles backed by hands-on labs and ongoing training.",
+      expTitle:"Experience & Education", expSub:"Internship and academic background.",
+      expRole1:"IT & Network Support Intern", expRole2:"Information Security Technology, Associate",
+      expB1:"Physical network & cabling: Cat6/RJ45 cabling (100+ m), patch panels, and endpoint connections.",
+      expB2:"Support & troubleshooting: Resolved outages, IP conflicts, and Ethernet issues across 50+ endpoints.",
+      expB3:"Firewall & audit: Reviewed Coslat Firewall rules and traffic policies.",
+      expB4:"Security labs: Practiced threat hunting and offensive/defensive simulations.",
+      expB5:"GPA: 3.31 / 4.00", expB6:"Member, Gönen Genç Vizyon Club",
+      skillsTitle:"Skills & Tools", skillsSub:"Tools and technologies I use.",
+      sk1:"Cybersecurity & SOC", sk2:"Network & Infrastructure", sk3:"Software & Databases",
+      lvlPro:"Proficient", lvlBase:"Foundational",
+      projTitle:"Projects & Labs", projSub:"CLI tools built for security analysis and repository links.",
+      p1Desc:"Hashes input text with MD5, SHA-1, and SHA-256 and verifies integrity.",
+      p2Desc:"Filters critical keywords in log files to produce analyst summaries.",
+      p3Desc:"TCP port scanner identifying open ports across target ranges.",
+      cheatTitle:"// SOC Cheat Sheet",
+      triageTitle:"SOC Triage Mini Scenario", triageSub:"Interview-style decision check: review the log and pick the first action.",
+      certTitle:"Certifications & Training", certSub:"Completed courses and certifications.",
+      contactTitle:"Contact", contactSub:"Reach out for internships, roles, and collaborations.", copyEmail:"Copy Email"
     }
   };
   const trBackup = {};
-  document.querySelectorAll("[data-i18n]").forEach(el => { trBackup[el.getAttribute("data-i18n")] = el.textContent; });
-  let lang = "tr";
+  document.querySelectorAll("[data-i18n]").forEach(el => { trBackup[el.getAttribute("data-i18n")] = el.innerHTML; });
+  var lang = "tr";
   document.getElementById("langToggle").addEventListener("click", () => {
     lang = lang === "tr" ? "en" : "tr";
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
-      el.textContent = lang === "en" && I18N.en[k] ? I18N.en[k] : trBackup[k];
+      el.innerHTML = lang === "en" && I18N.en[k] ? I18N.en[k] : trBackup[k];
     });
   });
 
-  /* ===== 4) Chatbot Widget (35+ Konu KB) ===== */
-  const chatToggle = document.getElementById("chatToggle");
-  const chatPanel = document.getElementById("chatPanel");
-  const chatClose = document.getElementById("chatClose");
-  const chatMsgs = document.getElementById("chatMsgs");
-  const chatForm = document.getElementById("chatForm");
-  const chatInput = document.getElementById("chatInput");
-
+  /* ===== 7) Chatbot Widget (35+ Konu KB) ===== */
+  const chatToggle = document.getElementById("chatToggle"), chatPanel = document.getElementById("chatPanel");
+  const chatClose = document.getElementById("chatClose"), chatMsgs = document.getElementById("chatMsgs");
+  const chatForm = document.getElementById("chatForm"), chatInput = document.getElementById("chatInput");
   const KB = [
-    { tags: ["staj", "belediye", "osmangazi", "cat6", "rj45", "patch", "coslat", "ise", "iis", "zebra", "deneyim"], answer: "02.2026 – 06.2026 Osmangazi Belediyesi Bilgi İşlem Müdürlüğü stajı: 100+ m Cat6/RJ45 kablolama, 50+ uç cihaz desteği, Coslat Firewall kural inceleme ve lab çalışmaları." },
-    { tags: ["okul", "üniversite", "mezun", "gano", "ortalama", "bölüm", "bandırma", "gönen"], answer: "Bandırma OnYedi Eylül Üniversitesi Gönen MYO — Bilişim Güvenliği Teknolojisi (09.2024 – 06.2026, GANO: 3,31 / 4,00)." },
-    { tags: ["dgs", "lisans", "mühendislik", "adli bilişim", "ybs", "transfer"], answer: "Siber güvenlik ve Blue Team odağında lisans tamamlama (siber güvenlik/adli bilişim ve bilişim sistemleri) hedefliyorum." },
-    { tags: ["sertifika", "belge", "ccna", "cisco", "tryhackme", "nomtech", "bilişim academy", "ozacademy", "cyberexam", "habitat", "ocsa", "oriana"], answer: "CCNA, Cisco Intro to CyberSecurity, TryHackMe Advent of Cyber 2025, NomTech WAF, Bilişim Academy Wazuh/Ağ Güvenliği, OZZACADEMY Rapplex, CyberExam Junior SOC Analyst, Habitat ve OrianaSIEM (OCSA)." },
-    { tags: ["proje", "araç", "hash", "md5", "sha256", "log analyzer", "port scanner", "github", "powershell"], answer: "Python Hash Generator, Log Analyzer Tool, Simple Port Scanner ve PowerShell tanı pratikleri (github.com/BerkayDeniz10)." },
-    { tags: ["siem", "wazuh", "oriana", "xdr", "log", "korele", "alarm", "triage", "olay müdahale"], answer: "SIEM/XDR log korelasyonu, alarm doğrulama ve olay müdahale akışlarında Wazuh ve OrianaSIEM pratikleri yaptım." },
-    { tags: ["soc", "blue team", "analist", "l1", "l2", "playbook"], answer: "Hedefim L1/L2 SOC analist rollerinde log triage, tehdit avcılığı ve dokümante edilmiş müdahale." },
-    { tags: ["tehdit istihbaratı", "cti", "ioc", "osint"], answer: "CTI, IP/domain/hash IOC'lerini bağlamlandırarak savunma kurallarını ve önceliklendirmeyi güçlendirir." },
-    { tags: ["mitre", "attck", "taktik", "teknik"], answer: "MITRE ATT&CK saldırgan davranışlarını haritalandırarak log/kural kör noktalarını ortaya çıkarır." },
-    { tags: ["threat hunting", "tehdit avcılığı", "hipotez"], answer: "Alarm beklemeden hipotez odaklı olarak auth, DNS, process ve proxy loglarında anomali aramaktır." },
-    { tags: ["honeypot", "tuzak"], answer: "Saldırgan davranışını gözlemlemek için izole kurulan sahte servislerdir; üretim ağına bağlanmaz." },
-    { tags: ["brute", "force", "kaba kuvvet", "ssh", "spraying", "stuffing"], answer: "Brute-force yoğun deneme, spraying çok hesaba az şifre, stuffing sızmış kimlik tekrarıdır; rate-limit/MFA ile azaltılır." },
-    { tags: ["401", "403", "404", "500", "http"], answer: "401 yetkisiz kimlik, 403 yetki yetersizliği, 404 bulunamayan kaynak (yoğunsa tarama), 500 sunucu hatasıdır." },
-    { tags: ["xss", "csp", "cookie"], answer: "XSS çıktı encoding, HttpOnly cookie ve güçlü CSP ile önlenir." },
-    { tags: ["sql", "sqli", "injection"], answer: "SQLi parametreli sorgular/ORM ve en az yetkili veritabanı hesabı ile engellenir." },
-    { tags: ["csrf", "ssrf", "idor", "race"], answer: "IDOR nesne yetkisi, SSRF iç ağ isteği, CSRF oturum işlemi, race condition eşzamanlılık açığıdır." },
-    { tags: ["waf", "firewall", "vlan", "acl", "port", "tcp"], answer: "VLAN/ACL segmentasyonu, default-deny ve WAF birlikte katmanlı savunma sağlar." },
-    { tags: ["wireshark", "pcap", "burp", "forensics", "volatility", "cve", "mfa", "linux", "windows", "iso", "27001", "kvkk", "dns", "ssl", "tls", "backup"], answer: "Ağ/PCAP, Burp, DFIR (Volatility/imaj), zafiyet önceliklendirme, MFA, Sysmon/auditd, ISO 27001/KVKK, DNS güvenliği, TLS ve 3-2-1 yedekleme temel Blue Team başlıklarıdır." },
-    { tags: ["konum", "bursa", "kocaeli", "balıkesir", "remote", "hibrit", "iletişim", "mail", "linkedin", "telefon", "dil", "ingilizce", "almanca"], answer: "Osmangazi/Bursa merkezli; Bursa, Kocaeli, Balıkesir ve hibrit/remote rollere açık. dberkay330@gmail.com · +90 538 930 09 76 · TR/EN(A2)/DE(A1)." }
+    { tags:["staj","belediye","osmangazi","cat6","rj45","coslat","deneyim"], answer:"02.2026 – 06.2026 Osmangazi Belediyesi Bilgi İşlem Müdürlüğü stajı: 100+ m Cat6/RJ45, 50+ uç cihaz desteği, Coslat Firewall inceleme." },
+    { tags:["okul","üniversite","gano","bandırma","gönen"], answer:"Bandırma OnYedi Eylül Üniversitesi Gönen MYO — Bilişim Güvenliği Teknolojisi (GANO: 3,31 / 4,00)." },
+    { tags:["dgs","lisans","mühendislik","adli bilişim"], answer:"Siber güvenlik ve Blue Team odağında lisans tamamlama hedefliyorum." },
+    { tags:["sertifika","ocsa","oriana","ccna","cisco","tryhackme","nomtech","wazuh","cyberexam"], answer:"OrianaSIEM OCSA, CCNA, Cisco, TryHackMe, NomTech WAF, Bilişim Academy Wazuh, OZZACADEMY, CyberExam ve Habitat." },
+    { tags:["proje","hash","log analyzer","port scanner","github"], answer:"Python Hash Generator, Log Analyzer Tool ve Simple Port Scanner (github.com/BerkayDeniz10)." },
+    { tags:["siem","wazuh","mitre","threat","brute","401","404","xss","sqli","dns","iso","kvkk","konum","bursa","iletişim"], answer:"SOC/SIEM, MITRE ATT&CK, threat hunting, brute-force, HTTP 401/404, XSS/SQLi ve Bursa/Balıkesir/Remote hedefleri hakkında yanıt verebilirim. dberkay330@gmail.com" }
   ];
-
-  const EXTRA_CHIPS = ["DGS ve lisans hedefin ne?", "Wazuh ve SIEM deneyimin?", "Threat hunting nasıl yapılır?", "XSS ve SQLi farkı nedir?", "DNS tunneling nedir?"];
+  const EXTRA_CHIPS = ["OCSA sertifikan ne?", "DGS hedefin ne?", "Wazuh deneyimin?", "401 ve 404 farkı?"];
   let chipCursor = 0;
-
-  function normTr(s){
-    return s.toLowerCase().replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9\s+#.-]/g," ");
-  }
+  function normTr(s){ return s.toLowerCase().replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c"); }
   function getReply(q){
-    const raw = q.trim();
-    if (!raw) return "Bir soru yazarsan yanıtlayabilirim.";
-    if (/^(merhaba|selam|hey|hi|günaydın)/i.test(raw)) return "Selam! CV, staj, sertifika, proje, DGS veya SOC/ağ/web güvenliği sorabilirsin.";
+    const raw = q.trim(); if (!raw) return "Soru yazabilirsin.";
     const n = normTr(raw);
-    const toks = n.split(/\s+/).filter(t => t.length > 1);
-    let best = null, bestScore = 0;
+    let best = null, scMax = 0;
     for (const item of KB){
       let sc = 0;
-      for (const tg of item.tags){
-        const nt = normTr(tg);
-        if (n.includes(nt)) sc += nt.length >= 4 ? 4 : 2;
-        for (const tk of toks) if (nt.startsWith(tk) || tk.startsWith(nt)) sc += 1.5;
-      }
-      if (sc > bestScore){ bestScore = sc; best = item; }
+      for (const tg of item.tags) if (n.includes(normTr(tg))) sc += 3;
+      if (sc > scMax){ scMax = sc; best = item; }
     }
-    return best && bestScore >= 2.5 ? best.answer : "Bu konuda doğrudan kayıtlı yanıt yok; staj, DGS, sertifika, proje, SIEM, MITRE, XSS/SQLi veya iletişim sorabilirsin (dberkay330@gmail.com).";
+    return best && scMax > 0 ? best.answer : "Staj, OCSA/sertifika, proje, DGS, SOC/SIEM veya iletişim sorabilirsin (dberkay330@gmail.com).";
   }
-  function addMsg(t, who){
-    const d = document.createElement("div"); d.className = `msg ${who}`; d.textContent = t;
-    chatMsgs.appendChild(d); chatMsgs.scrollTop = chatMsgs.scrollHeight;
-  }
-  function toggleChat(open){
-    const isOpen = typeof open === "boolean" ? open : chatPanel.hidden;
-    chatPanel.hidden = !isOpen; chatToggle.setAttribute("aria-expanded", String(isOpen));
-    if (isOpen) chatInput.focus();
-  }
+  function addMsg(t, who){ const d = document.createElement("div"); d.className = `msg ${who}`; d.textContent = t; chatMsgs.appendChild(d); chatMsgs.scrollTop = chatMsgs.scrollHeight; }
+  function toggleChat(open){ const isOpen = typeof open === "boolean" ? open : chatPanel.hidden; chatPanel.hidden = !isOpen; chatToggle.setAttribute("aria-expanded", String(isOpen)); if (isOpen) chatInput.focus(); }
   chatToggle.addEventListener("click", () => toggleChat());
   chatClose.addEventListener("click", () => toggleChat(false));
-  document.querySelectorAll(".chip-btn").forEach(b => b.addEventListener("click", () => {
-    const q = b.getAttribute("data-q") || b.textContent;
-    addMsg(q, "user"); setTimeout(() => addMsg(getReply(q), "bot"), 160);
-  }));
-  const moreBtn = document.createElement("button");
-  moreBtn.type = "button"; moreBtn.className = "chip-btn"; moreBtn.textContent = "↻ Öneri";
-  moreBtn.addEventListener("click", () => {
-    const q = EXTRA_CHIPS[chipCursor++ % EXTRA_CHIPS.length];
-    addMsg(q, "user"); setTimeout(() => addMsg(getReply(q), "bot"), 160);
-  });
+  document.querySelectorAll(".chip-btn").forEach(b => b.addEventListener("click", () => { const q = b.getAttribute("data-q") || b.textContent; addMsg(q,"user"); setTimeout(() => addMsg(getReply(q),"bot"), 150); }));
+  const moreBtn = document.createElement("button"); moreBtn.type="button"; moreBtn.className="chip-btn"; moreBtn.textContent="↻ Öneri";
+  moreBtn.addEventListener("click", () => { const q = EXTRA_CHIPS[chipCursor++ % EXTRA_CHIPS.length]; addMsg(q,"user"); setTimeout(() => addMsg(getReply(q),"bot"), 150); });
   document.getElementById("chatChips")?.appendChild(moreBtn);
-  chatForm.addEventListener("submit", e => {
-    e.preventDefault(); const q = chatInput.value.trim(); if (!q) return;
-    addMsg(q, "user"); chatInput.value = "";
-    setTimeout(() => addMsg(getReply(q), "bot"), 180);
-  });
+  chatForm.addEventListener("submit", e => { e.preventDefault(); const q = chatInput.value.trim(); if (!q) return; addMsg(q,"user"); chatInput.value=""; setTimeout(() => addMsg(getReply(q),"bot"), 160); });
 })();
 </script>
 </body>
